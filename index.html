@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue produits — PayPos Tunisie</title>
+<link rel="icon" href="img/paypos.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{--navy:#0A1F3C;--navy2:#061428;--blue:#1F72B8;--blue2:#15578F;--sky:#4FB3FF;--pale:#F5F9FD;--line:#DCEBF8;--mut:#4A6280}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:var(--pale);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img{display:block}
+.in{max-width:1320px;margin:0 auto;padding:0 40px;width:100%}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:14px 0;transition:background .3s,box-shadow .3s,padding .3s}
+.nav.sc{background:rgba(6,20,40,.86);backdrop-filter:blur(16px);box-shadow:0 8px 30px rgba(6,20,40,.25);padding:8px 0}
+.nav .row{display:flex;align-items:center;gap:22px}
+.brand{background:#fff;border-radius:14px;padding:6px 14px;display:flex}
+.brand img{height:36px}
+.links{display:flex;gap:4px;margin-left:10px}
+.links a{color:#fff;font-weight:600;font-size:14.5px;padding:10px 16px;border-radius:12px;opacity:.9;transition:background .25s}
+.links a:hover,.links a.on{background:rgba(255,255,255,.14);opacity:1}
+.search{margin-left:auto;position:relative}
+.search input{width:260px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:14px;font-weight:500;padding:0 18px 0 44px;transition:width .3s,background .3s}
+.search input::placeholder{color:#B9D3EA}
+.search input:focus{outline:0;width:340px;background:rgba(255,255,255,.18);border-color:#7CC4FF}
+.search svg{position:absolute;left:15px;top:13px;width:18px;height:18px;stroke:#DCEBF8;fill:none;stroke-width:2}
+
+/* HERO */
+.hero{position:relative;color:#fff;background:linear-gradient(125deg,#061428,#0A1F3C 42%,#16406F 78%,#1F72B8);background-size:200% 200%;animation:bg 18s ease-in-out infinite alternate;overflow:hidden}
+@keyframes bg{to{background-position:100% 50%}}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 40%,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000,transparent 70%)}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none}
+.hero .in{position:relative;z-index:2}
+.hero.home{padding:160px 0 110px}
+.hero.sub{padding:130px 0 54px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7CC4FF}
+.eyebrow.dk{color:var(--blue)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sky);animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:60px;line-height:1.04;font-weight:800;letter-spacing:-.025em;margin:18px 0 0}
+.sub h1{font-size:46px}
+.grad{background:linear-gradient(90deg,#7CC4FF,#3591D6,#DCEBF8,#7CC4FF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:300% 0}}
+.hero p.lead{font-size:18px;line-height:1.6;color:#DCEBF8;max-width:600px;margin:20px 0 0}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.stats{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.stat{padding:16px 22px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);min-width:130px}
+.stat b{display:block;font-size:32px;font-weight:800;line-height:1}
+.stat span{font-size:13px;color:#B9D3EA;font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font-weight:700;font-size:15.5px;color:#fff;background:linear-gradient(110deg,#15578F,#1F72B8 45%,#2B86CC 55%,#15578F);background-size:220% 100%;animation:sh 5s linear infinite;box-shadow:0 14px 34px rgba(53,145,214,.42);border:0;cursor:pointer;margin-top:34px;transition:transform .25s}
+.cta:hover{transform:translateY(-2px)}
+.collage{position:relative;height:430px}
+.cl{position:absolute;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(220,235,248,.9));box-shadow:0 30px 70px rgba(0,0,0,.35);padding:14px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.6)}
+.cl img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px}
+.cl.a{width:62%;height:78%;left:0;top:6%;animation:fl 7s ease-in-out infinite}
+.cl.b{width:44%;height:52%;right:0;top:0;animation:fl 6s ease-in-out -2s infinite}
+.cl.c{width:40%;height:46%;right:6%;bottom:0;animation:fl 8s ease-in-out -4s infinite}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#B9D3EA;margin-bottom:18px}
+.crumbs a:hover{color:#fff}
+.crumbs i{opacity:.5;font-style:normal}
+
+/* SECTIONS */
+.sec{padding:84px 0 20px}
+.sec:last-of-type{padding-bottom:100px}
+.sh2{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.h2{font-size:38px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:12px 0 0}
+.cnt{font-size:14px;font-weight:700;color:var(--mut)}
+.grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.grid.cats{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(21,87,143,.18);border-color:#B9D8F2}
+.ph{position:relative;height:250px;background:radial-gradient(circle at 50% 35%,#fff,#E6F1FB);display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+.ph img{mix-blend-mode:multiply;max-width:100%;max-height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .45s}
+.ph img.h{position:absolute;opacity:0}
+.card:hover .ph img.m{transform:scale(1.05)}
+.card.has2:hover .ph img.m{opacity:0}
+.card.has2:hover .ph img.h{opacity:1;transform:scale(1.05)}
+.badge{position:absolute;top:14px;left:14px;background:var(--navy);color:#fff;font-weight:700;font-size:11.5px;letter-spacing:.08em;padding:6px 12px;border-radius:999px;z-index:2}
+.badge.lt{background:#fff;color:var(--blue);border:1px solid var(--line)}
+.bd{padding:22px 24px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
+.bd h3{margin:0;font-size:21px;font-weight:800;line-height:1.2}
+.bd p{margin:0;font-size:14.5px;line-height:1.55;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:8px}
+.tags span{font-size:12px;font-weight:700;color:var(--blue);background:#EAF3FB;padding:6px 11px;border-radius:999px}
+.go{margin-top:10px;font-weight:700;font-size:14px;color:var(--blue);display:flex;align-items:center;gap:8px}
+.go svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .3s}
+.card:hover .go svg{transform:translateX(5px)}
+.cat .ph{height:270px}
+
+/* PRODUCT */
+.pgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:50px;align-items:start}
+.gal{position:sticky;top:96px}
+.main{position:relative;height:540px;border-radius:30px;background:radial-gradient(circle at 50% 35%,#fff,#E6F1FB);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:26px;cursor:zoom-in;overflow:hidden}
+.main img{mix-blend-mode:multiply;max-width:100%;max-height:100%;object-fit:contain;animation:fi .5s both}
+@keyframes fi{from{opacity:0;transform:scale(.97)}}
+.zoom{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.zoom svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2}
+.nv{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:0 8px 22px rgba(10,31,60,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.nv svg{width:20px;height:20px;stroke:var(--navy);fill:none;stroke-width:2.4}
+.nv.l{left:16px}.nv.r{right:16px}
+.nv:hover{background:var(--navy)}.nv:hover svg{stroke:#fff}
+.th{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.th button{width:92px;height:92px;border-radius:18px;border:2px solid var(--line);background:radial-gradient(circle,#fff,#E6F1FB);padding:8px;cursor:pointer;transition:border-color .25s,transform .25s}
+.th button img{mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain}
+.th button:hover{transform:translateY(-3px)}
+.th button.on{border-color:var(--blue);box-shadow:0 8px 20px rgba(31,114,184,.25)}
+.info h1{font-size:42px;color:var(--navy);margin:14px 0 0}
+.info .sub2{font-size:17px;color:var(--mut);margin:10px 0 0;line-height:1.5}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}
+.fact{padding:16px 18px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.fact span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.fact b{display:block;font-size:14.5px;font-weight:700;margin-top:6px;line-height:1.35}
+.spec{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.spec h4{margin:0;padding:16px 22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:var(--navy);color:#fff}
+.sr{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid #E8F2FB}
+.sr:last-child{border-bottom:0}
+.sr dt,.sr dd{margin:0;padding:13px 22px;font-size:14px;line-height:1.55}
+.sr dt{font-weight:700;color:var(--blue2);background:#F8FBFE}
+.sr:nth-child(even) dd{background:#FCFDFF}
+.note{margin-top:18px;padding:16px 20px;border-radius:18px;background:#FFF6E0;color:#6B4A00;font-size:14px;line-height:1.5;font-weight:600;display:flex;gap:12px}
+.rel{padding:70px 0 100px}
+.empty{padding:60px 0;text-align:center;color:var(--mut);font-weight:600}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;background:rgba(4,12,26,.92);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:40px}
+.lb.on{display:flex;animation:fi .3s both}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb .x,.lb .nv{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+.lb .nv svg,.lb .x svg{stroke:#fff}
+.lb .x{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb .x svg{width:22px;height:22px;fill:none;stroke-width:2.4}
+.lb .cn{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#B9D3EA;font-weight:600;font-size:14px}
+
+footer{background:var(--navy2);color:#A9C4DE;padding:34px 0;font-size:14px}
+footer .row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:34px;background:#fff;border-radius:10px;padding:4px 10px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in2{opacity:1;transform:none}
+.view{animation:fi .45s both}
+
+@media(max-width:980px){
+ .in{padding:0 20px}
+ h1{font-size:40px}.sub h1{font-size:34px}
+ .hgrid{grid-template-columns:1fr}.collage{height:320px}
+ .pgrid{grid-template-columns:1fr}.gal{position:static}.main{height:380px}
+ .links{display:none}.search input{width:170px}.search input:focus{width:200px}
+ .sr{grid-template-columns:1fr}.sr dt{padding-bottom:2px;background:#fff}.sr dd{padding-top:0}
+ .h2{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="in"><div class="row">
+  <a class="brand" href="#/"><img src="img/paypos.png" alt="PayPos Tunisie"></a>
+  <div class="links"><a href="#/" data-l="home">Accueil</a><a href="#/bornes" data-l="bornes">Bornes</a><a href="#/tpe" data-l="tpe">TPE</a></div>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher un produit" autocomplete="off"></div>
+</div></div></nav>
+
+<main id="app"></main>
+
+<footer><div class="in"><div class="row"><img src="img/paypos.png" alt="PayPos Tunisie"><span>PayPos Tunisie — Catalogue produits</span></div></div></footer>
+
+<div class="lb" id="lb">
+  <button class="x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="nv l" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+  <img id="lbi" alt="">
+  <button class="nv r" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  <div class="cn" id="lbc"></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS=window.CATS, P=window.PRODUCTS, app=$('#app');
+const FAM={bornes:{t:'Bornes en libre-service',e:'Bornes'},tpe:{t:'Terminaux de paiement',e:'TPE'}};
+const img=(id,n)=>`img/${id}/${n}.jpg`;
+const cat=id=>CATS.find(c=>c.id===id);
+const prodsOf=id=>P.filter(p=>p.c===id);
+const ARROW='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+function card(p){
+  const two=p.n_img>1;
+  return `<a class="card ${two?'has2':''} rv" href="#/p/${p.id}"><div class="ph"><span class="badge lt">${esc(cat(p.c).t)}</span><img class="m" src="${img(p.id,1)}" alt="${esc(p.n)}" loading="lazy">${two?`<img class="h" src="${img(p.id,2)}" alt="" loading="lazy">`:''}</div><div class="bd"><h3>${esc(p.n)}</h3><p>${esc(p.s)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><span class="go">Voir la fiche ${ARROW}</span></div></a>`;
+}
+function catCard(c){
+  const n=prodsOf(c.id).length, [id,k]=c.cover.split('/');
+  return `<a class="card cat rv" href="#/c/${c.id}"><div class="ph"><span class="badge">${n} modèle${n>1?'s':''}</span><img class="m" src="${img(id,k)}" alt="${esc(c.t)}" loading="lazy"></div><div class="bd"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><span class="go">Voir les modèles ${ARROW}</span></div></a>`;
+}
+
+/* ---------- vues ---------- */
+function home(){
+  const nb=P.filter(p=>cat(p.c).fam==='bornes').length, nt=P.length-nb;
+  const sections=Object.keys(FAM).map(f=>{
+    const cs=CATS.filter(c=>c.fam===f);
+    return `<section class="sec" id="s-${f}"><div class="in"><div class="sh2 rv"><div><span class="eyebrow dk">${FAM[f].e}</span><h2 class="h2">${FAM[f].t}</h2></div><span class="cnt">${cs.length} catégories · ${P.filter(p=>cat(p.c).fam===f).length} modèles</span></div><div class="grid cats">${cs.map(catCard).join('')}</div></div></section>`;
+  }).join('');
+  return `<div class="view"><header class="hero home"><span class="orb" style="width:420px;height:420px;background:#1F72B8;right:-80px;top:-60px"></span><span class="orb" style="width:300px;height:300px;background:#4FB3FF;left:-60px;bottom:-80px;opacity:.28"></span>
+  <div class="in"><div class="hgrid"><div><span class="eyebrow"><i class="dot"></i>Catalogue produits</span><h1>Bornes <span class="grad">&amp; TPE</span></h1>
+  <p class="lead">Parcourez nos catégories et ouvrez chaque modèle pour voir ses photos et ses caractéristiques.</p>
+  <div class="stats"><div class="stat"><b>${CATS.length}</b><span>Catégories</span></div><div class="stat"><b>${nb}</b><span>Bornes</span></div><div class="stat"><b>${nt}</b><span>TPE</span></div></div>
+  <a class="cta" href="#/bornes">Découvrir le catalogue ${ARROW.replace('<svg','<svg style="width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2"')}</a></div>
+  <div class="collage"><div class="cl a"><img src="${img('p06',1)}" alt=""></div><div class="cl b"><img src="${img('t01',1)}" alt=""></div><div class="cl c"><img src="${img('t10',1)}" alt=""></div></div></div></div></header>${sections}</div>`;
+}
+function catPage(id){
+  const c=cat(id); if(!c) return notFound();
+  const list=prodsOf(id), f=FAM[c.fam];
+  const other=CATS.filter(x=>x.fam===c.fam&&x.id!==id);
+  return `<div class="view"><header class="hero sub"><span class="orb" style="width:340px;height:340px;background:#1F72B8;right:-60px;top:-80px"></span><div class="in">
+  <div class="crumbs"><a href="#/">Accueil</a><i>/</i><a href="#/${c.fam}">${f.e}</a><i>/</i><span>${esc(c.t)}</span></div>
+  <span class="eyebrow"><i class="dot"></i>${list.length} modèle${list.length>1?'s':''}</span><h1>${esc(c.t)}</h1><p class="lead">${esc(c.d)}</p></div></header>
+  <section class="sec"><div class="in"><div class="grid">${list.map(card).join('')}</div></div></section>
+  ${other.length?`<section class="sec"><div class="in"><div class="sh2 rv"><div><span class="eyebrow dk">${f.e}</span><h2 class="h2">Autres catégories</h2></div></div><div class="grid cats">${other.map(catCard).join('')}</div></div></section>`:''}</div>`;
+}
+let GAL=[],GI=0;
+function prodPage(id){
+  const p=P.find(x=>x.id===id); if(!p) return notFound();
+  const c=cat(p.c), f=FAM[c.fam];
+  GAL=Array.from({length:p.n_img},(_,i)=>img(p.id,i+1)); GI=0;
+  const rel=prodsOf(p.c).filter(x=>x.id!==p.id);
+  return `<div class="view"><header class="hero sub" style="padding-bottom:30px"><div class="in"><div class="crumbs" style="margin:0"><a href="#/">Accueil</a><i>/</i><a href="#/${c.fam}">${f.e}</a><i>/</i><a href="#/c/${c.id}">${esc(c.t)}</a><i>/</i><span>${esc(p.n)}</span></div></div></header>
+  <section style="padding:44px 0 0"><div class="in"><div class="pgrid">
+   <div class="gal"><div class="main" id="main" title="Agrandir"><img id="mimg" src="${GAL[0]}" alt="${esc(p.n)}">${p.n_img>1?`<button class="nv l" id="gp" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="nv r" id="gn" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`:''}<span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span></div>
+   ${p.n_img>1?`<div class="th" id="th">${GAL.map((s,i)=>`<button data-i="${i}" class="${i?'':'on'}" aria-label="Photo ${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>`:''}</div>
+   <div class="info"><span class="eyebrow dk">${esc(c.t)}</span><h1>${esc(p.n)}</h1><p class="sub2">${esc(p.s)}</p>
+    <div class="facts">${p.k.map(k=>`<div class="fact"><span>${esc(k[0])}</span><b>${esc(k[1])}</b></div>`).join('')}</div>
+    <div class="spec"><h4>Caractéristiques</h4><dl style="margin:0">${p.spec.map(r=>`<div class="sr"><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div>
+    ${p.warn?`<div class="note"><span>⚠</span><span>${esc(p.warn)}</span></div>`:''}
+   </div></div></div></section>
+  ${rel.length?`<section class="rel"><div class="in"><div class="sh2 rv"><div><span class="eyebrow dk">${esc(c.t)}</span><h2 class="h2">Autres modèles</h2></div></div><div class="grid">${rel.map(card).join('')}</div></div></section>`:'<div style="height:90px"></div>'}</div>`;
+}
+function search(q){
+  const t=q.toLowerCase().trim();
+  const list=P.filter(p=>(p.n+' '+p.s+' '+p.tags.join(' ')+' '+cat(p.c).t+' '+p.spec.map(s=>s[1]).join(' ')).toLowerCase().includes(t));
+  return `<div class="view"><header class="hero sub"><div class="in"><div class="crumbs"><a href="#/">Accueil</a><i>/</i><span>Recherche</span></div><span class="eyebrow"><i class="dot"></i>${list.length} résultat${list.length>1?'s':''}</span><h1>« ${esc(q)} »</h1></div></header><section class="sec"><div class="in">${list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<div class="empty">Aucun produit trouvé.</div>'}</div></section></div>`;
+}
+function notFound(){return `<div class="view"><header class="hero sub"><div class="in"><h1>Page introuvable</h1><a class="cta" href="#/">Retour au catalogue</a></div></header></div>`}
+
+/* ---------- routeur ---------- */
+function route(){
+  const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')); const [a,b]=h.split('/');
+  let html,scrollTo=null,l='home';
+  if(a==='c'){html=catPage(b);}
+  else if(a==='p'){html=prodPage(b);const p=P.find(x=>x.id===b);l=p?cat(p.c).fam:'home'}
+  else if(a==='s'){html=search(h.slice(2))}
+  else {html=home(); if(a==='bornes'||a==='tpe')scrollTo='s-'+a; l=a==='bornes'||a==='tpe'?a:'home'}
+  if(a==='c'){const c=cat(b);if(c)l=c.fam}
+  app.innerHTML=html;
+  $$('.links a').forEach(x=>x.classList.toggle('on',x.dataset.l===l));
+  document.title=(a==='p'&&P.find(x=>x.id===b)?P.find(x=>x.id===b).n+' — ':a==='c'&&cat(b)?cat(b).t+' — ':'')+'Catalogue produits — PayPos Tunisie';
+  if(scrollTo){setTimeout(()=>$('#'+scrollTo).scrollIntoView({behavior:'smooth'}),60)}else window.scrollTo(0,0);
+  bindRv(); if(a==='p')bindGallery();
+}
+function bindRv(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in2');io.unobserve(e.target)}}),{threshold:.08});
+  $$('.rv').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%6,5)*70+'ms';io.observe(el)});
+}
+function setImg(i){
+  GI=(i+GAL.length)%GAL.length;
+  const m=$('#mimg'); m.style.animation='none'; void m.offsetWidth; m.style.animation=''; m.src=GAL[GI];
+  $$('#th button').forEach((b,k)=>b.classList.toggle('on',k===GI));
+}
+function bindGallery(){
+  $$('#th button').forEach(b=>b.onclick=()=>setImg(+b.dataset.i));
+  const gp=$('#gp'),gn=$('#gn');
+  if(gp){gp.onclick=e=>{e.stopPropagation();setImg(GI-1)};gn.onclick=e=>{e.stopPropagation();setImg(GI+1)}}
+  $('#main').onclick=()=>openLb();
+}
+/* lightbox */
+const lb=$('#lb');
+function lbShow(){ $('#lbi').src=GAL[GI]; $('#lbc').textContent=GAL.length>1?(GI+1)+' / '+GAL.length:''; }
+function openLb(){lb.classList.add('on');lbShow();document.body.style.overflow='hidden'}
+function closeLb(){lb.classList.remove('on');document.body.style.overflow=''}
+$('.x',lb).onclick=closeLb;
+lb.onclick=e=>{if(e.target===lb)closeLb()};
+$('.nv.l',lb).onclick=e=>{e.stopPropagation();GI=(GI-1+GAL.length)%GAL.length;lbShow()};
+$('.nv.r',lb).onclick=e=>{e.stopPropagation();GI=(GI+1)%GAL.length;lbShow()};
+document.addEventListener('keydown',e=>{
+  if(lb.classList.contains('on')){
+    if(e.key==='Escape')closeLb();
+    if(e.key==='ArrowLeft'){GI=(GI-1+GAL.length)%GAL.length;lbShow()}
+    if(e.key==='ArrowRight'){GI=(GI+1)%GAL.length;lbShow()}
+  }
+});
+if(GAL.length<2){}
+/* search + nav */
+$('#q').addEventListener('input',e=>{const v=e.target.value.trim();location.hash=v?'#/s/'+encodeURIComponent(v):'#/'});
+addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>30),{passive:true});
+addEventListener('hashchange',()=>{closeLb();route()});
+route();
+</script>
+</body>
+</html>
