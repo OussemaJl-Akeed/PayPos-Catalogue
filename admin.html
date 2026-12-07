@@ -77,7 +77,7 @@ td .al{border:0;background:none;font:inherit;font-weight:700;color:var(--navy);p
   <div class="top"><div class="in"><div class="row">
     <img src="img/paypos.png" alt=""><h2>Suivi des visites</h2>
     <div class="sp">
-      <button class="pill" data-p="1">Aujourd'hui</button><button class="pill" data-p="7">7 jours</button><button class="pill" data-p="30">30 jours</button><button class="pill" data-p="0">Tout</button>
+      <select class="pill" id="site" style="background:#fff;color:#0A1F3C"><option value="">Tous les sites</option><option value="catalogue">Catalogue clients</option><option value="fournisseurs">Site fournisseurs</option></select><button class="pill" data-p="1">Aujourd'hui</button><button class="pill" data-p="7">7 jours</button><button class="pill" data-p="30">30 jours</button><button class="pill" data-p="0">Tout</button>
       <button class="pill" id="rf">Actualiser</button><button class="pill" id="csv">Export CSV</button><a class="pill" id="sh" target="_blank" rel="noopener">Google Sheet</a><button class="pill" id="out">Quitter</button>
     </div></div></div></div>
   <div class="in">
@@ -103,7 +103,7 @@ td .al{border:0;background:none;font:inherit;font-weight:700;color:var(--navy);p
 const EXEC='https://script.google.com/macros/s/AKfycbwAB3rQBqS3bBPAwcvfiu3dabe0z16orBrUtTli-cHMCGWwQLiE2c56k8Q6bXk2ksNp/exec';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let DATA=null, PER=7, KEY='';
+let DATA=null, PER=7, KEY='', SITE=localStorage.pp_site||'';
 const ALIAS=()=>{try{return JSON.parse(localStorage.pp_alias||'{}')}catch(e){return{}}};
 
 const fmtD=s=>{s=Math.round(s||0);if(s<60)return s+' s';const m=Math.floor(s/60);if(m<60)return m+' min '+String(s%60).padStart(2,'0')+' s';return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
@@ -126,6 +126,7 @@ function start(){$('#login').hidden=true;$('#app').hidden=false;$('#sh').href=DA
 async function refresh(){try{const d=await api(KEY);if(!d.error){DATA=d;render()}}catch(e){}}
 $('#rf').onclick=refresh;
 $('#out').onclick=()=>{sessionStorage.removeItem('ppk');location.reload()};
+$('#site').value=SITE;$('#site').onchange=e=>{SITE=e.target.value;localStorage.pp_site=SITE;render()};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{PER=+b.dataset.p;render()});
 setInterval(()=>{if(KEY)refresh()},60000);
 if(sessionStorage.ppk){KEY=sessionStorage.ppk;api(KEY).then(d=>{if(!d.error){DATA=d;start()}else sessionStorage.removeItem('ppk')}).catch(()=>{})}
@@ -139,9 +140,9 @@ function list(id,arr,total){
 function render(){
   document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===PER));
   const now=Date.now(),since=PER?(PER===1?new Date().setHours(0,0,0,0):now-PER*864e5):0;
-  const all=DATA.sessions.map(r=>({sid:r[0],vid:r[1],t:+r[2],last:+r[3],dur:+r[4]||0,pages:+r[5]||1,ip:r[6],city:r[7],country:r[8],isp:r[9],device:r[10],br:r[11],os:r[12],scr:r[13],lang:r[14],tz:r[15],ref:r[16]||'Direct',n:+r[17]||1}));
+  const all=DATA.sessions.map(r=>({sid:r[0],vid:r[1],t:+r[2],last:+r[3],dur:+r[4]||0,pages:+r[5]||1,ip:r[6],city:r[7],country:r[8],isp:r[9],device:r[10],br:r[11],os:r[12],scr:r[13],lang:r[14],tz:r[15],ref:r[16]||'Direct',n:+r[17]||1,site:r[18]||'catalogue'})).filter(s=>!SITE||s.site===SITE);
   const S=all.filter(s=>s.t>=since).sort((a,b)=>b.t-a.t);
-  const V=DATA.views.filter(v=>+v[0]>=since);
+  const sids=new Set(all.map(s=>s.sid));const V=DATA.views.filter(v=>+v[0]>=since&&sids.has(v[1]));
   // numéros de visiteurs (ordre de première visite, sur tout l'historique)
   const first={};all.slice().sort((a,b)=>a.t-b.t).forEach(s=>{if(!(s.vid in first))first[s.vid]=Object.keys(first).length+1});
   const al=ALIAS();const name=v=>al[v]||('Visiteur '+first[v]);
@@ -172,7 +173,7 @@ function render(){
   const rows=[...uv].map(v=>{const ss=all.filter(s=>s.vid===v).sort((a,b)=>a.t-b.t);const l=ss[ss.length-1];return{v,n:ss.length,first:ss[0].t,last:l.t,tot:ss.reduce((a,s)=>a+s.dur,0),l}}).sort((a,b)=>b.last-a.last);
   $('#vis').innerHTML=rows.length?`<table><tr><th>Visiteur</th><th>Visites</th><th>Temps total</th><th>1re visite</th><th>Dernière visite</th><th>Lieu</th><th>Appareil</th><th>IP</th></tr>${rows.map(r=>`<tr><td><button class="al" data-v="${esc(r.v)}">${esc(name(r.v))}</button></td><td><span class="tag ${r.n>1?'g':''}">${r.n}×</span></td><td>${fmtD(r.tot)}</td><td>${fmtT(r.first)}</td><td>${fmtT(r.last)}</td><td>${esc([r.l.city,r.l.country].filter(Boolean).join(', ')||'—')}</td><td>${esc(r.l.device+' · '+r.l.br+' · '+r.l.os)}</td><td>${esc(r.l.ip||'—')}</td></tr>`).join('')}</table>`:'<div class="empty">Aucune visite sur cette période</div>';
   document.querySelectorAll('.al').forEach(b=>b.onclick=()=>{const v=b.dataset.v,n=prompt('Nom pour ce visiteur :',name(v));if(n!==null){const a=ALIAS();if(n.trim())a[v]=n.trim();else delete a[v];localStorage.pp_alias=JSON.stringify(a);render()}});
-  $('#ses').innerHTML=S.length?`<table><tr><th>Date et heure</th><th>Visiteur</th><th>Durée</th><th>Pages vues</th><th>Visite n°</th><th>Lieu</th><th>Appareil</th><th>Origine</th></tr>${S.slice(0,200).map(s=>`<tr><td>${fmtT(s.t)}</td><td>${esc(name(s.vid))}</td><td>${fmtD(s.dur)}</td><td>${s.pages}</td><td>${s.n}</td><td>${esc([s.city,s.country].filter(Boolean).join(', ')||'—')}</td><td>${esc(s.device+' · '+s.br)}</td><td>${esc(s.ref)}</td></tr>`).join('')}</table>`:'<div class="empty">Aucune visite sur cette période</div>';
+  $('#ses').innerHTML=S.length?`<table><tr><th>Date et heure</th><th>Visiteur</th><th>Durée</th><th>Pages vues</th><th>Visite n°</th><th>Lieu</th><th>Appareil</th><th>Site</th><th>Origine</th></tr>${S.slice(0,200).map(s=>`<tr><td>${fmtT(s.t)}</td><td>${esc(name(s.vid))}</td><td>${fmtD(s.dur)}</td><td>${s.pages}</td><td>${s.n}</td><td>${esc([s.city,s.country].filter(Boolean).join(', ')||'—')}</td><td>${esc(s.device+' · '+s.br)}</td><td>${esc(s.site)}</td><td>${esc(s.ref)}</td></tr>`).join('')}</table>`:'<div class="empty">Aucune visite sur cette période</div>';
   window.__csv=()=>{const h=['Date','Visiteur','Visite n°','Durée (s)','Pages vues','IP','Ville','Pays','Appareil','Navigateur','Système','Origine'];const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';return '﻿'+[h.map(q).join(';')].concat(S.map(s=>[fmtT(s.t),name(s.vid),s.n,s.dur,s.pages,s.ip,s.city,s.country,s.device,s.br,s.os,s.ref].map(q).join(';'))).join('\n')};
 }
 $('#csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([window.__csv()],{type:'text/csv'}));a.download='visites-catalogue.csv';a.click()};

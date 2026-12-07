@@ -40,7 +40,7 @@
     if (started) return; started = true;
     var a = ua(), ref = '';
     try { ref = document.referrer ? new window.URL(document.referrer).hostname : 'Direct'; } catch (e) { ref = 'Direct'; }
-    send({ t: 'start', page: pageName(), ip: info.ip, city: info.city, country: info.country, isp: info.isp, device: a.device, browser: a.browser, os: a.os,
+    send({ t: 'start', site: 'catalogue', page: pageName(), ip: info.ip, city: info.city, country: info.country, isp: info.isp, device: a.device, browser: a.browser, os: a.os,
       screen: screen.width + 'x' + screen.height, lang: navigator.language, tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''), ref: ref });
   }
 
