@@ -65,9 +65,8 @@ def photos(wb):
     return out
 
 
-def snapshot(wb):
+def snapshot(wb, imgs):
     texts = {pid: h(row_text(wb[s], s, r)) for pid, (s, r) in ROWS.items()}
-    imgs = photos(wb)
     pics = {f: h(imgs[k].hex()) for f, k in PHOTOS.items() if k in imgs}
     return {"texts": texts, "pics": pics}
 
@@ -121,7 +120,8 @@ def main():
         print("Tableau introuvable :", EXCEL)
         return 1
     wb = load()
-    snap = snapshot(wb)
+    imgs = photos(wb)
+    snap = snapshot(wb, imgs)
     if "--init" in sys.argv or not os.path.exists(REFS):
         json.dump(snap, open(REFS, "w"), indent=1)
         print("Référence enregistrée (refs.json).")
@@ -129,7 +129,6 @@ def main():
     ref = json.load(open(REFS))
     notes, updated = [], []
     # 1) photos
-    imgs = photos(wb)
     for f, k in PHOTOS.items():
         if k in imgs and snap["pics"].get(f) != ref["pics"].get(f):
             save_jpg(imgs[k], os.path.join(HERE, f))
