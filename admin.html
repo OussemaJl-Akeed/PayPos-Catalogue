@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Suivi des visites — PayPos</title>
+<link rel="icon" href="img/paypos.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--navy:#0A1F3C;--blue:#1F72B8;--sky:#4FB3FF;--pale:#F5F9FD;--line:#DCEBF8;--mut:#4A6280}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;background:var(--pale);color:var(--navy)}
+button{font-family:inherit;cursor:pointer}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(125deg,#061428,#0A1F3C 45%,#1F72B8);padding:20px}
+.lbox{background:#fff;border-radius:28px;padding:38px;width:100%;max-width:400px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lbox img{height:44px;margin-bottom:22px}
+.lbox h1{font-size:24px;margin:0 0 6px}.lbox p{margin:0 0 22px;color:var(--mut);font-size:14px}
+.lbox input{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--line);padding:0 16px;font:inherit;font-size:15px}
+.lbox input:focus{outline:2px solid var(--sky);border-color:transparent}
+.btn{height:50px;padding:0 24px;border-radius:999px;border:0;background:linear-gradient(110deg,#15578F,#1F72B8);color:#fff;font-weight:700;font-size:15px}
+.lbox .btn{width:100%;margin-top:14px}
+.err{color:#C0392B;font-size:13.5px;font-weight:600;margin-top:12px;min-height:18px}
+.top{background:var(--navy);color:#fff;padding:14px 0;position:sticky;top:0;z-index:10}
+.in{max-width:1300px;margin:0 auto;padding:0 28px}
+.top .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top img{height:34px;background:#fff;border-radius:10px;padding:4px 10px}
+.top h2{margin:0;font-size:17px;font-weight:700}
+.sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.pill.on{background:#fff;color:var(--navy)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:26px 0}
+.k{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.k span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.k b{display:block;font-size:34px;font-weight:800;margin-top:8px;line-height:1}
+.k small{display:block;color:var(--mut);font-weight:600;margin-top:6px;font-size:12.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.card h3{margin:0 0 16px;font-size:15px;font-weight:800}
+.bars{display:flex;align-items:flex-end;gap:4px;height:170px}
+.bars div{flex:1;background:linear-gradient(180deg,#4FB3FF,#1F72B8);border-radius:6px 6px 0 0;min-height:2px;position:relative}
+.bars div:hover{filter:brightness(1.15)}
+.bars div i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;color:var(--navy);margin-bottom:3px;white-space:nowrap}
+.axis{display:flex;gap:4px;margin-top:6px}.axis span{flex:1;text-align:center;font-size:10px;color:var(--mut);font-weight:600}
+.lst .r{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13.5px;font-weight:600;padding:7px 0}
+.lst .r i{grid-column:1/-1;height:6px;border-radius:6px;background:#E8F2FB;overflow:hidden;display:block}
+.lst .r i u{display:block;height:100%;background:linear-gradient(90deg,#1F72B8,#4FB3FF);border-radius:6px}
+.lst .r em{font-style:normal;color:var(--mut)}
+.tw{overflow:auto;max-height:520px;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{position:sticky;top:0;background:#F0F6FC;text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);padding:11px 12px;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #EEF4FA;white-space:nowrap;font-weight:500}
+tr:hover td{background:#FAFCFF}
+td .al{border:0;background:none;font:inherit;font-weight:700;color:var(--navy);padding:0;text-decoration:underline dotted;text-underline-offset:3px}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:#EAF3FB;color:var(--blue);font-weight:700;font-size:12px}
+.tag.g{background:#E6F7EC;color:#1E8A4A}
+.empty{padding:30px;text-align:center;color:var(--mut);font-weight:600}
+.note{font-size:12.5px;color:var(--mut);margin:6px 0 40px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}.in{padding:0 14px}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form class="lbox" id="lf">
+    <img src="img/paypos.png" alt="PayPos">
+    <h1>Suivi des visites</h1>
+    <p>Accès réservé. Entrez le mot de passe.</p>
+    <input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password" autofocus>
+    <button class="btn" type="submit">Se connecter</button>
+    <div class="err" id="err"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="top"><div class="in"><div class="row">
+    <img src="img/paypos.png" alt=""><h2>Suivi des visites</h2>
+    <div class="sp">
+      <button class="pill" data-p="1">Aujourd'hui</button><button class="pill" data-p="7">7 jours</button><button class="pill" data-p="30">30 jours</button><button class="pill" data-p="0">Tout</button>
+      <button class="pill" id="rf">Actualiser</button><button class="pill" id="csv">Export CSV</button><a class="pill" id="sh" target="_blank" rel="noopener">Google Sheet</a><button class="pill" id="out">Quitter</button>
+    </div></div></div></div>
+  <div class="in">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card"><h3>Visites par jour</h3><div id="days"></div></div>
+      <div class="card"><h3>Visites par heure de la journée</h3><div id="hours"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card lst"><h3>Fiches et pages les plus vues</h3><div id="pages"></div></div>
+      <div class="card lst"><h3>Pays / villes</h3><div id="geo"></div></div>
+      <div class="card lst"><h3>Appareils</h3><div id="dev"></div></div>
+      <div class="card lst"><h3>Navigateurs et systèmes</h3><div id="br"></div></div>
+      <div class="card lst"><h3>Origine des visites</h3><div id="ref"></div></div>
+    </div>
+    <div class="card" style="margin-bottom:18px"><h3>Visiteurs <span class="note" style="margin:0">(clique sur un nom pour le renommer)</span></h3><div class="tw" id="vis"></div></div>
+    <div class="card"><h3>Dernières visites</h3><div class="tw" id="ses"></div></div>
+    <p class="note">La durée compte seulement le temps où l'onglet est ouvert et visible. « Visiteur » = un navigateur (un même appareil compte comme une seule personne). Ton propre navigateur n'est pas compté.</p>
+  </div>
+</div>
+
+<script>
+const EXEC='https://script.google.com/macros/s/AKfycbwAB3rQBqS3bBPAwcvfiu3dabe0z16orBrUtTli-cHMCGWwQLiE2c56k8Q6bXk2ksNp/exec';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DATA=null, PER=7, KEY='';
+const ALIAS=()=>{try{return JSON.parse(localStorage.pp_alias||'{}')}catch(e){return{}}};
+
+const fmtD=s=>{s=Math.round(s||0);if(s<60)return s+' s';const m=Math.floor(s/60);if(m<60)return m+' min '+String(s%60).padStart(2,'0')+' s';return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
+const fmtT=t=>new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+
+async function api(key){
+  const r=await fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({t:'stats',k:key})});
+  return r.json();
+}
+$('#lf').onsubmit=async e=>{
+  e.preventDefault();$('#err').textContent='Vérification...';
+  try{
+    const d=await api($('#pw').value);
+    if(d.error){$('#err').textContent='Mot de passe incorrect.';return}
+    KEY=$('#pw').value;sessionStorage.ppk=KEY;try{localStorage.pp_notrack='1'}catch(x){}
+    DATA=d;start();
+  }catch(x){$('#err').textContent='Connexion impossible. Réessaie.'}
+};
+function start(){$('#login').hidden=true;$('#app').hidden=false;$('#sh').href=DATA.sheet;render();}
+async function refresh(){try{const d=await api(KEY);if(!d.error){DATA=d;render()}}catch(e){}}
+$('#rf').onclick=refresh;
+$('#out').onclick=()=>{sessionStorage.removeItem('ppk');location.reload()};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{PER=+b.dataset.p;render()});
+setInterval(()=>{if(KEY)refresh()},60000);
+if(sessionStorage.ppk){KEY=sessionStorage.ppk;api(KEY).then(d=>{if(!d.error){DATA=d;start()}else sessionStorage.removeItem('ppk')}).catch(()=>{})}
+
+function topN(arr,n=8){const m={};arr.forEach(x=>{if(x)m[x]=(m[x]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+function list(id,arr,total){
+  const el=$(id);if(!arr.length){el.innerHTML='<div class="empty">Pas encore de données</div>';return}
+  const mx=arr[0][1];
+  el.innerHTML=arr.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><em>${v}</em><i><u style="width:${v/mx*100}%"></u></i></div>`).join('');
+}
+function render(){
+  document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===PER));
+  const now=Date.now(),since=PER?(PER===1?new Date().setHours(0,0,0,0):now-PER*864e5):0;
+  const all=DATA.sessions.map(r=>({sid:r[0],vid:r[1],t:+r[2],last:+r[3],dur:+r[4]||0,pages:+r[5]||1,ip:r[6],city:r[7],country:r[8],isp:r[9],device:r[10],br:r[11],os:r[12],scr:r[13],lang:r[14],tz:r[15],ref:r[16]||'Direct',n:+r[17]||1}));
+  const S=all.filter(s=>s.t>=since).sort((a,b)=>b.t-a.t);
+  const V=DATA.views.filter(v=>+v[0]>=since);
+  // numéros de visiteurs (ordre de première visite, sur tout l'historique)
+  const first={};all.slice().sort((a,b)=>a.t-b.t).forEach(s=>{if(!(s.vid in first))first[s.vid]=Object.keys(first).length+1});
+  const al=ALIAS();const name=v=>al[v]||('Visiteur '+first[v]);
+  const uv=new Set(S.map(s=>s.vid));
+  const ret=[...uv].filter(v=>all.filter(s=>s.vid===v).length>1).length;
+  const tot=S.reduce((a,s)=>a+s.dur,0), avg=S.length?tot/S.length:0;
+  const today0=new Date().setHours(0,0,0,0);
+  $('#kpis').innerHTML=[
+   ['Visites',S.length,`${all.filter(s=>s.t>=today0).length} aujourd'hui`],
+   ['Visiteurs uniques',uv.size,`${ret} sont revenus`],
+   ['Durée moyenne',fmtD(avg),`total ${fmtD(tot)}`],
+   ['Pages vues',S.reduce((a,s)=>a+s.pages,0),`${S.length?(S.reduce((a,s)=>a+s.pages,0)/S.length).toFixed(1):0} par visite`],
+   ['Dernière visite',S[0]?fmtT(S[0].t):'—',S[0]?name(S[0].vid)+(S[0].city?' · '+S[0].city:''):'']
+  ].map(k=>`<div class="k"><span>${k[0]}</span><b style="${k[0]==='Dernière visite'?'font-size:20px;line-height:1.3':''}">${k[1]}</b><small>${esc(k[2])}</small></div>`).join('');
+  // par jour
+  const nd=PER===1?1:PER||Math.max(14,Math.min(60,Math.ceil((now-Math.min(...all.map(s=>s.t),now))/864e5)+1));
+  const days=[];for(let i=nd-1;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push(d.getTime())}
+  const dc=days.map(d=>all.filter(s=>s.t>=d&&s.t<d+864e5).length),dm=Math.max(...dc,1);
+  $('#days').innerHTML=`<div class="bars">${dc.map(c=>`<div style="height:${c/dm*100}%" title="${c}">${c?`<i>${c}</i>`:''}</div>`).join('')}</div><div class="axis">${days.map((d,i)=>`<span>${nd>20&&i%3?'':new Date(d).getDate()+'/'+(new Date(d).getMonth()+1)}</span>`).join('')}</div>`;
+  const hc=Array(24).fill(0);S.forEach(s=>hc[new Date(s.t).getHours()]++);const hm=Math.max(...hc,1);
+  $('#hours').innerHTML=`<div class="bars">${hc.map(c=>`<div style="height:${c/hm*100}%" title="${c}">${c?`<i>${c}</i>`:''}</div>`).join('')}</div><div class="axis">${hc.map((_,i)=>`<span>${i%2?'':i+'h'}</span>`).join('')}</div>`;
+  list('#pages',topN(V.map(v=>v[3]),10));
+  list('#geo',topN(S.map(s=>s.country?(s.country+(s.city?' — '+s.city:'')):'Inconnu')));
+  list('#dev',topN(S.map(s=>s.device)));
+  list('#br',topN(S.map(s=>(s.br||'?')+' / '+(s.os||'?'))));
+  list('#ref',topN(S.map(s=>s.ref)));
+  // visiteurs
+  const rows=[...uv].map(v=>{const ss=all.filter(s=>s.vid===v).sort((a,b)=>a.t-b.t);const l=ss[ss.length-1];return{v,n:ss.length,first:ss[0].t,last:l.t,tot:ss.reduce((a,s)=>a+s.dur,0),l}}).sort((a,b)=>b.last-a.last);
+  $('#vis').innerHTML=rows.length?`<table><tr><th>Visiteur</th><th>Visites</th><th>Temps total</th><th>1re visite</th><th>Dernière visite</th><th>Lieu</th><th>Appareil</th><th>IP</th></tr>${rows.map(r=>`<tr><td><button class="al" data-v="${esc(r.v)}">${esc(name(r.v))}</button></td><td><span class="tag ${r.n>1?'g':''}">${r.n}×</span></td><td>${fmtD(r.tot)}</td><td>${fmtT(r.first)}</td><td>${fmtT(r.last)}</td><td>${esc([r.l.city,r.l.country].filter(Boolean).join(', ')||'—')}</td><td>${esc(r.l.device+' · '+r.l.br+' · '+r.l.os)}</td><td>${esc(r.l.ip||'—')}</td></tr>`).join('')}</table>`:'<div class="empty">Aucune visite sur cette période</div>';
+  document.querySelectorAll('.al').forEach(b=>b.onclick=()=>{const v=b.dataset.v,n=prompt('Nom pour ce visiteur :',name(v));if(n!==null){const a=ALIAS();if(n.trim())a[v]=n.trim();else delete a[v];localStorage.pp_alias=JSON.stringify(a);render()}});
+  $('#ses').innerHTML=S.length?`<table><tr><th>Date et heure</th><th>Visiteur</th><th>Durée</th><th>Pages vues</th><th>Visite n°</th><th>Lieu</th><th>Appareil</th><th>Origine</th></tr>${S.slice(0,200).map(s=>`<tr><td>${fmtT(s.t)}</td><td>${esc(name(s.vid))}</td><td>${fmtD(s.dur)}</td><td>${s.pages}</td><td>${s.n}</td><td>${esc([s.city,s.country].filter(Boolean).join(', ')||'—')}</td><td>${esc(s.device+' · '+s.br)}</td><td>${esc(s.ref)}</td></tr>`).join('')}</table>`:'<div class="empty">Aucune visite sur cette période</div>';
+  window.__csv=()=>{const h=['Date','Visiteur','Visite n°','Durée (s)','Pages vues','IP','Ville','Pays','Appareil','Navigateur','Système','Origine'];const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';return '﻿'+[h.map(q).join(';')].concat(S.map(s=>[fmtT(s.t),name(s.vid),s.n,s.dur,s.pages,s.ip,s.city,s.country,s.device,s.br,s.os,s.ref].map(q).join(';'))).join('\n')};
+}
+$('#csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([window.__csv()],{type:'text/csv'}));a.download='visites-catalogue.csv';a.click()};
+</script>
+</body>
+</html>
