@@ -128,6 +128,28 @@ h1{font-size:60px;line-height:1.04;font-weight:800;letter-spacing:-.025em;margin
 .rel{padding:70px 0 100px}
 .empty{padding:60px 0;text-align:center;color:var(--mut);font-weight:600}
 
+
+/* HOME 1 PAGE */
+.hero.home{padding:128px 0 56px}
+.hero.home h1{font-size:54px}
+.hero.home .lead{margin-top:16px}
+.jump{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.jump a{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:14.5px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);transition:background .25s,transform .25s}
+.jump a:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.jump b{background:#fff;color:var(--navy);border-radius:999px;padding:3px 10px;font-size:12.5px}
+.fam{padding:70px 0 10px;scroll-margin-top:70px}
+.fam .sh2{margin-bottom:22px}
+.fam .subt{font-size:16.5px;color:var(--mut);line-height:1.55;max-width:640px;margin:12px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.chip{height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:13.5px;cursor:pointer;transition:all .25s}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip i{font-style:normal;opacity:.6;margin-left:6px}
+.card.hide{display:none}
+.fam:last-of-type{padding-bottom:100px}
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:60px 0 0}
+@media(max-width:980px){.hero.home h1{font-size:38px}}
+
 /* LIGHTBOX */
 .lb{position:fixed;inset:0;background:rgba(4,12,26,.92);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:40px}
 .lb.on{display:flex;animation:fi .3s both}
@@ -200,17 +222,27 @@ function catCard(c){
 
 /* ---------- vues ---------- */
 function home(){
+  const FD={bornes:'Bornes multifonction, paiement cash, dépôt d’espèces et bornes tactiles self-service.',tpe:'TPE bancaires, non bancaires et terminaux unattended pour bornes.'};
   const nb=P.filter(p=>cat(p.c).fam==='bornes').length, nt=P.length-nb;
-  const sections=Object.keys(FAM).map(f=>{
-    const cs=CATS.filter(c=>c.fam===f);
-    return `<section class="sec" id="s-${f}"><div class="in"><div class="sh2 rv"><div><span class="eyebrow dk">${FAM[f].e}</span><h2 class="h2">${FAM[f].t}</h2></div><span class="cnt">${cs.length} catégories · ${P.filter(p=>cat(p.c).fam===f).length} modèles</span></div><div class="grid cats">${cs.map(catCard).join('')}</div></div></section>`;
-  }).join('');
+  const fams=Object.keys(FAM).map(f=>{
+    const cs=CATS.filter(c=>c.fam===f), list=P.filter(p=>cat(p.c).fam===f);
+    return `<section class="fam" id="s-${f}" data-f="${f}"><div class="in"><div class="sh2 rv"><div><span class="eyebrow dk">${FAM[f].e}</span><h2 class="h2">${FAM[f].t}</h2><p class="subt">${FD[f]}</p></div><span class="cnt">${list.length} modèles</span></div>
+    <div class="chips rv"><button class="chip on" data-c="all">Tous<i>${list.length}</i></button>${cs.map(c=>`<button class="chip" data-c="${c.id}">${esc(c.t)}<i>${prodsOf(c.id).length}</i></button>`).join('')}</div>
+    <div class="grid">${list.map(card).join('')}</div></div></section>`;
+  }).join('<div class="in"><div class="sep"></div></div>');
   return `<div class="view"><header class="hero home"><span class="orb" style="width:420px;height:420px;background:#1F72B8;right:-80px;top:-60px"></span><span class="orb" style="width:300px;height:300px;background:#4FB3FF;left:-60px;bottom:-80px;opacity:.28"></span>
-  <div class="in"><div class="hgrid"><div><span class="eyebrow"><i class="dot"></i>Catalogue produits</span><h1>Bornes <span class="grad">&amp; TPE</span></h1>
-  <p class="lead">Parcourez nos catégories et ouvrez chaque modèle pour voir ses photos et ses caractéristiques.</p>
-  <div class="stats"><div class="stat"><b>${CATS.length}</b><span>Catégories</span></div><div class="stat"><b>${nb}</b><span>Bornes</span></div><div class="stat"><b>${nt}</b><span>TPE</span></div></div>
-  <a class="cta" href="#/bornes">Découvrir le catalogue ${ARROW.replace('<svg','<svg style="width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2"')}</a></div>
-  <div class="collage"><div class="cl a"><img src="${img('p06',1)}" alt=""></div><div class="cl b"><img src="${img('t01',1)}" alt=""></div><div class="cl c"><img src="${img('t10',1)}" alt=""></div></div></div></div></header>${sections}</div>`;
+  <div class="in"><span class="eyebrow"><i class="dot"></i>Catalogue produits</span><h1>Bornes <span class="grad">&amp; TPE</span></h1>
+  <p class="lead">Parcourez tous les modèles et ouvrez chaque fiche pour voir ses photos et ses caractéristiques.</p>
+  <div class="jump"><a href="#/bornes">Bornes <b>${nb}</b></a><a href="#/tpe">TPE <b>${nt}</b></a></div></div></header>${fams}</div>`;
+}
+function bindChips(){
+  $$('.fam').forEach(sec=>{
+    $$('.chip',sec).forEach(ch=>ch.onclick=()=>{
+      $$('.chip',sec).forEach(x=>x.classList.toggle('on',x===ch));
+      const c=ch.dataset.c;
+      $$('.card',sec).forEach(cd=>{const p=P.find(x=>cd.getAttribute('href')==='#/p/'+x.id);cd.classList.toggle('hide',c!=='all'&&p.c!==c)});
+    });
+  });
 }
 function catPage(id){
   const c=cat(id); if(!c) return notFound();
@@ -259,7 +291,7 @@ function route(){
   $$('.links a').forEach(x=>x.classList.toggle('on',x.dataset.l===l));
   document.title=(a==='p'&&P.find(x=>x.id===b)?P.find(x=>x.id===b).n+' — ':a==='c'&&cat(b)?cat(b).t+' — ':'')+'Catalogue produits — PayPos Tunisie';
   if(scrollTo){setTimeout(()=>$('#'+scrollTo).scrollIntoView({behavior:'smooth'}),60)}else window.scrollTo(0,0);
-  bindRv(); if(a==='p')bindGallery();
+  bindRv(); if(a==='p')bindGallery(); if(!a||a==='bornes'||a==='tpe')bindChips();
 }
 function bindRv(){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in2');io.unobserve(e.target)}}),{threshold:.08});
@@ -295,7 +327,12 @@ document.addEventListener('keydown',e=>{
 if(GAL.length<2){}
 /* search + nav */
 $('#q').addEventListener('input',e=>{const v=e.target.value.trim();location.hash=v?'#/s/'+encodeURIComponent(v):'#/'});
-addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>30),{passive:true});
+addEventListener('scroll',()=>{
+  $('#nav').classList.toggle('sc',scrollY>30);
+  const secs=$$('.fam'); if(!secs.length)return;
+  let cur='home'; secs.forEach(x=>{if(x.getBoundingClientRect().top<200)cur=x.dataset.f});
+  $$('.links a').forEach(x=>x.classList.toggle('on',x.dataset.l===cur));
+},{passive:true});
 addEventListener('hashchange',()=>{closeLb();route()});
 route();
 </script>
