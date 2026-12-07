@@ -107,6 +107,9 @@ def new_complete_rows(wb):
                 continue
             if ws.cell(r, 5).fill.fgColor.rgb != "FFC6EFCE":
                 continue
+            d = str(ws.cell(r, 4).value or "").lower()
+            if "mprimante" in d or not any(k in d for k in ("pos android", "unattended", "intégrée", "integree")):
+                continue  # imprimantes / autres : hors catalogue
             found.append(f"{name} ligne {r} : {e[:90]}")
     return found
 
