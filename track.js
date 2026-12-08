@@ -2,6 +2,7 @@
    Mesure : qui (ID anonyme + lieu/appareil), quand, combien de temps actif, combien de fois, quelles fiches. */
 (function () {
   var URL = 'https://script.google.com/macros/s/AKfycbwAB3rQBqS3bBPAwcvfiu3dabe0z16orBrUtTli-cHMCGWwQLiE2c56k8Q6bXk2ksNp/exec';
+  try { if (/[?&]track=1/.test(location.search)) localStorage.removeItem('pp_notrack'); } catch (e) {}
   try { if (localStorage.getItem('pp_notrack')) return; } catch (e) {}
   if (/admin/i.test(location.pathname)) return;
 
