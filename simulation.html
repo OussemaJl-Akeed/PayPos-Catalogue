@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Simulation — Catalogue Bornes &amp; TPE — PayPos</title>
+<link rel="icon" href="img/paypos.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="simulation.css">
+<style>
+/* Cadre de simulation uniquement (en-tête, bandeau, pied de page) : à ne pas copier dans dev.paypos.tn */
+body{margin:0;background:#F5F9FD;font-family:'Montserrat',Arial,sans-serif;color:#0A1F3C}
+.sim-top{background:#0A1F3C;color:#fff;padding:12px 0}
+.sim-top .in,.sim-hero .in,.sim-main,.sim-foot .in{max-width:1320px;margin:0 auto;padding:0 40px}
+.sim-top .in{display:flex;align-items:center;gap:16px}
+.sim-top img{height:34px;background:#fff;border-radius:10px;padding:4px 10px}
+.sim-top span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#4FB3FF;color:#06203d;padding:4px 10px;border-radius:999px}
+.sim-hero{background:linear-gradient(125deg,#061428,#0A1F3C 45%,#1F72B8);color:#fff;padding:54px 0 46px}
+.sim-hero h1{margin:0 0 8px;font-size:40px;font-weight:800}
+.sim-hero p{margin:0;max-width:640px;color:#DCEBF8}
+.sim-main{padding-bottom:70px}
+.sim-foot{background:#061428;color:#B9D3EA;padding:22px 0;font-size:13px}
+@media(max-width:700px){.sim-top .in,.sim-hero .in,.sim-main,.sim-foot .in{padding:0 16px}.sim-hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="sim-top"><div class="in"><img src="img/paypos.png" alt="PayPos"><span>Simulation avant intégration dev.paypos.tn</span></div></div>
+<header class="sim-hero"><div class="in"><h1>Bornes &amp; TPE</h1><p>Découvrez nos bornes en libre-service et nos terminaux de paiement. Cliquez sur « Voir le détail » pour afficher la fiche d'un modèle.</p></div></header>
+
+<!-- ===== Début du bloc à intégrer ===== -->
+<main class="sim-main"><div id="pp-cat"></div></main>
+<!-- ===== Fin du bloc à intégrer ===== -->
+
+<footer class="sim-foot"><div class="in">PayPos Tunisie — simulation du catalogue</div></footer>
+<script src="data.js"></script><script src="auto.js"></script><script src="simulation.js"></script><script>window.PP_SITE="simulation"</script><script src="track.js"></script>
+</body>
+</html>
