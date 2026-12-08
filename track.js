@@ -11,10 +11,12 @@
   var sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   var active = 0, started = false, info = {};
 
-  function send(o) {
+  function send(o, beacon) {
     try {
       o.sid = sid; o.vid = vid;
-      fetch(URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(o) });
+      var body = JSON.stringify(o);
+      if (beacon && navigator.sendBeacon) { try { if (navigator.sendBeacon(URL, new Blob([body], { type: 'text/plain' }))) return; } catch (e2) {} }
+      fetch(URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: body });
     } catch (e) {}
   }
 
@@ -53,10 +55,13 @@
   } catch (e) { start(); }
 
   // temps actif : compte uniquement quand l'onglet est visible
-  setInterval(function () { if (!document.hidden) active++; }, 1000);
-  setInterval(function () { if (started && !document.hidden) send({ t: 'ping', dur: active }); }, 15000);
-  document.addEventListener('visibilitychange', function () { if (started) send({ t: 'ping', dur: active }); });
-  addEventListener('pagehide', function () { if (started) send({ t: 'ping', dur: active }); });
+  // temps actif mesuré à l'horloge (fiable sur mobile, où les minuteurs sont ralentis en arrière-plan)
+  var accT = Date.now(), accV = !document.hidden, accS = 0;
+  function acc() { var n = Date.now(); if (accV) accS += (n - accT) / 1000; accT = n; accV = !document.hidden; active = Math.round(accS); }
+  setInterval(acc, 1000);
+  setInterval(function () { acc(); if (started && !document.hidden) send({ t: 'ping', dur: active }); }, 15000);
+  document.addEventListener('visibilitychange', function () { acc(); if (started) send({ t: 'ping', dur: active }, document.hidden); });
+  addEventListener('pagehide', function () { acc(); if (started) send({ t: 'ping', dur: active }, true); });
 
   // chaque page / fiche consultée
   var last = pageName();
@@ -65,7 +70,7 @@
     if (started) send({ t: 'view', page: n, dur: active });
   });
   // ---- mesures détaillées : envoyées comme évènements « @... » (le tableau de bord les décode) ----
-  function ev(x) { if (started) send({ t: 'view', page: '@' + x, dur: active }); }
+  function ev(x) { acc(); if (started) send({ t: 'view', page: '@' + x, dur: active }, document.hidden); }
   function clean(x) { return String(x == null ? '' : x).replace(/\|/g, '').slice(0, 60); }
 
   // environnement : thème, connexion, campagne UTM, vitesse de chargement, taille de fenêtre
