@@ -127,6 +127,13 @@ input.nm{width:118px;padding:5px 9px;border:1px solid var(--line);border-radius:
 .brand .lg,.lbox .lg{width:auto;min-width:44px;padding:0 10px;background:#fff}
 .brand .lg img{height:28px}
 .lbox .lg{height:52px}.lbox .lg img{height:34px}
+/* liens des sites */
+.lnk{display:grid;gap:10px}
+.lnk .it{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.lnk .it div{flex:1;min-width:220px}
+.lnk .it b{display:block;font-size:14px}
+.lnk .it code{font-size:12.5px;color:var(--mut);word-break:break-all}
+.lnk .btn{height:38px;padding:0 14px;font-size:13px}
 /* login */
 .lgw{position:relative;min-height:100vh;display:grid;place-items:center;padding:20px}
 .lbox{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px}
@@ -189,6 +196,11 @@ input.nm{width:118px;padding:5px 9px;border:1px solid var(--line);border-radius:
         <div class="seg" id="seg"><button data-q="today">Aujourd'hui</button><button data-q="7" class="on">7 jours</button><button data-q="30">30 jours</button><button data-q="all">Tout</button></div>
       </div>
       <div class="chips" id="chips"><button class="chip" data-f="Mobile">Mobile</button><button class="chip" data-f="Ordinateur">Ordinateur</button><button class="chip" data-f="catalogue">Catalogue clients</button><button class="chip" data-f="fournisseurs">Site fournisseurs</button><button class="chip" data-f="Revenu">Revenus</button></div>
+
+      <div class="panel" id="links">
+        <div class="ph"><div class="pi"><svg class="ico" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></div><div><h3>Liens des sites</h3><small>copier ou ouvrir pour envoyer à quelqu'un</small></div></div>
+        <div class="lnk" id="lnk"></div>
+      </div>
 
       <div class="panel livep" id="livep">
         <div class="ph"><div class="pi"><i class="dot"></i></div><div><h3>En ligne maintenant <span class="badge off" id="n-on">0</span></h3><small>détection en direct, actualisée toutes les 10 secondes</small></div></div>
@@ -264,6 +276,9 @@ const addDays=(s,n)=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate
 const fdur=s=>{s=Math.round(s||0);if(!s)return"–";if(s<60)return s+" s";const m=Math.floor(s/60);if(m<60)return m+" min "+String(s%60).padStart(2,"0")+" s";return Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min"};
 const place=v=>[v.city,v.country].filter(Boolean).join(", ")||"–";
 
+const LINKS=[["Catalogue clients","https://oussemajl-akeed.github.io/PayPos-Catalogue/"],["Site fournisseurs","https://oussemajl-akeed.github.io/fournisseurs-akeed/"]];
+$("#lnk").innerHTML=LINKS.map(([n,u])=>`<div class="it"><div><b>${esc(n)}</b><code>${esc(u)}</code></div><button class="btn cp" data-u="${esc(u)}"><span>Copier</span></button><a class="btn" href="${esc(u)}" target="_blank" rel="noopener"><span>Ouvrir</span></a></div>`).join("");
+document.addEventListener("click",async e=>{const b=e.target.closest("button.cp");if(!b)return;const u=b.dataset.u,s=b.firstElementChild;try{await navigator.clipboard.writeText(u)}catch(x){const i=document.createElement("input");i.value=u;document.body.appendChild(i);i.select();document.execCommand("copy");i.remove()}s.textContent="Copié ✓";setTimeout(()=>s.textContent="Copier",1500)});
 let KEY="", DATA=null, data=[], all=[], names={}, d1="", d2="", curQ="7", seen=null, qtxt="", sheetUrl="", firstLoad=true, lastSig="";
 const loadNames=()=>{try{return JSON.parse(localStorage.pp_alias||"{}")}catch(e){return{}}};
 names=loadNames();
