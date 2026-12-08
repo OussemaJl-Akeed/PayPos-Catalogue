@@ -114,11 +114,99 @@ def new_complete_rows(wb):
     return found
 
 
+PROFORMA = os.path.join(os.path.dirname(HERE), "Proforma_TPE_non_bancaires_30-11-2026.xlsx")
+PHOTO_DIR = os.path.join(os.path.dirname(HERE), "Fournisseurs_Bornes_Multifonction",
+                         "Photos TPE non bancaires par modele (30-11)")
+AUTO_JS = os.path.join(HERE, "auto.js")
+# jamais publiés dans le catalogue clients (règle d'Oussema)
+BLOCK = ("nexgo", "xgd", "pax", "verifone", "ingenico", "p300")
+
+
+def slug(s):
+    import re
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def known_ids():
+    import re
+    txt = open(os.path.join(HERE, "data.js"), encoding="utf-8").read()
+    ids = set(re.findall(r'"([a-z0-9\-]+)":\s*\d+', txt))  # table nimg de data.js
+    return ids
+
+
+def auto_products(notes):
+    """Produits du tableau TPE avec statut « Terminée » qui ne sont pas encore dans data.js :
+    ajoutés automatiquement dans auto.js (nom du modèle + caractéristiques techniques + photo seulement,
+    JAMAIS prix / fournisseur / contact)."""
+    import re, glob, unicodedata
+    if not os.path.exists(PROFORMA):
+        return []
+    import openpyxl
+    tmp = os.path.join(tempfile.gettempdir(), "catalogue_proforma_copie.xlsx")
+    shutil.copy2(PROFORMA, tmp)
+    ws = openpyxl.load_workbook(tmp)["TPE non bancaires"]
+    known = known_ids()
+    out = []
+    norm = lambda s: unicodedata.normalize("NFD", str(s or "")).encode("ascii", "ignore").decode().lower()
+    for r in range(4, ws.max_row + 1):
+        supplier, model, status = ws.cell(r, 1).value, ws.cell(r, 3).value, ws.cell(r, 16).value
+        if not supplier or not model or norm(status).strip() != "terminee":
+            continue
+        if any(b in norm(supplier + " " + model) for b in BLOCK):
+            continue
+        name = re.split(r"\s*\(", str(model), 1)[0].strip()
+        pid = slug(name)
+        if not pid or any(pid == k or pid.startswith(k + "-") or k.startswith(pid + "-") for k in known):
+            continue  # déjà dans le catalogue
+        det = re.search(r"\((.*)\)", str(model), re.S)
+        parts = [p.strip() for p in det.group(1).split(",")] if det else []
+        spec, tags = [], []
+        for p in parts:
+            pl = p.lower()
+            if pl.startswith("android"):
+                spec.append(["Système", p]); tags.append(p)
+            elif re.search(r"\d\s*go\s*\+\s*\d+\s*go", pl):
+                spec.append(["Mémoire", p]); tags.append(p)
+            elif "écran" in pl or "ecran" in pl:
+                v = re.sub(r"(?i)^\W*[ée]cran\s*", "", p); spec.append(["Écran", v]); tags.append(v)
+            elif p and not re.search(r"\d+\s*(usd|\$)", pl):
+                spec.append(["Caractéristique", p])
+        photo = next((f for f in glob.glob(os.path.join(PHOTO_DIR, "*")) if name.lower() in os.path.basename(f).lower()), None)
+        if not photo:
+            notes.append(f"PRODUIT COMPLET {name} : photo introuvable dans '{os.path.basename(PHOTO_DIR)}' -> pas encore publié")
+            continue
+        from PIL import Image
+        import io
+        buf = io.BytesIO(); Image.open(photo).convert("RGBA").save(buf, "PNG")
+        save_jpg(buf.getvalue(), os.path.join(HERE, "img", pid, "1.jpg"))
+        unatt = "unattended" in norm(model)
+        out.append({"id": pid, "c": "unattended" if unatt else "non-bancaire", "n": name,
+                    "s": "Terminal de paiement unattended pour bornes" if unatt else "TPE Android non bancaire",
+                    "tags": tags[:4], "spec": spec, "warn": "", "n_img": 1})
+        notes.append(f"AUTO : produit ajouté automatiquement au catalogue : {name} (nom + caractéristiques + photo)")
+    return out
+
+
+def write_auto(items):
+    body = "(function(){const A=" + json.dumps(items, ensure_ascii=False) + \
+           ";if(window.PRODUCTS)A.forEach(a=>window.PRODUCTS.push(a));})();\n"
+    old = open(AUTO_JS, encoding="utf-8").read() if os.path.exists(AUTO_JS) else ""
+    if body != old:
+        open(AUTO_JS, "w", encoding="utf-8").write(body)
+
+
 def git(*args):
     return subprocess.run(["git", *args], cwd=HERE, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
 def main():
+    if "--auto-only" in sys.argv:  # test : régénère auto.js sans publier ni toucher refs.json
+        notes = []
+        items = auto_products(notes)
+        write_auto(items)
+        print("\n".join(notes) or "Aucun nouveau produit complet.")
+        print(f"auto.js : {len(items)} produit(s)")
+        return 0
     if not os.path.exists(EXCEL):
         print("Tableau introuvable :", EXCEL)
         return 1
@@ -141,6 +229,9 @@ def main():
         if hv != ref["texts"].get(pid):
             s, r = ROWS[pid]
             notes.append(f"TEXTE MODIFIE dans le tableau : produit {pid} ({s}, ligne {r}) -> à relire / mettre à jour dans data.js")
+    # 2 bis) produits « Terminée » du tableau TPE ajoutés automatiquement (auto.js)
+    auto_items = auto_products(notes)
+    write_auto(auto_items)
     # 3) nouveaux produits complets
     for n in new_complete_rows(wb):
         notes.append("NOUVEAU PRODUIT complet à ajouter au catalogue : " + n)
