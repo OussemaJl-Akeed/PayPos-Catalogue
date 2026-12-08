@@ -134,6 +134,14 @@ input.nm{width:118px;padding:5px 9px;border:1px solid var(--line);border-radius:
 .lnk .it b{display:block;font-size:14px}
 .lnk .it code{font-size:12.5px;color:var(--mut);word-break:break-all}
 .lnk .btn{height:38px;padding:0 14px;font-size:13px}
+/* top 5 */
+.top5{display:grid;gap:8px}
+.top5 .r{display:grid;grid-template-columns:26px 1fr auto;gap:2px 12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.top5 .r>i{font-style:normal;font-weight:800;color:var(--lime);font-size:15px}
+.top5 .r b{font-size:14px}.top5 .r small{display:block;color:var(--mut);font-size:12px}
+.top5 .r em{font-style:normal;font-weight:800;font-size:16px;color:var(--lime)}
+.top5 .r u{grid-column:2/-1;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--lime-d),var(--lime));display:block}
+.top5 .none{padding:6px 0}
 /* login */
 .lgw{position:relative;min-height:100vh;display:grid;place-items:center;padding:20px}
 .lbox{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px}
@@ -221,6 +229,11 @@ input.nm{width:118px;padding:5px 9px;border:1px solid var(--line);border-radius:
           <div class="stats" id="stats"></div>
         </div>
       </div>
+
+      <div class="row2">
+        <div class="panel"><div class="ph"><div class="pi"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v16M7 15l5 5 5-5"></path></svg></div><div><h3>Top 5 · ceux qui défilent le plus</h3><small>% maximum de la page parcouru</small></div></div><div class="top5" id="top-sc"></div></div>
+        <div class="panel"><div class="ph"><div class="pi"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div><div><h3>Top 5 · ceux qui restent le plus longtemps</h3><small>temps actif cumulé sur le site</small></div></div><div class="top5" id="top-tm"></div></div>
+      </div>
     </section>
 
     <section class="sec" id="s-dev"><div class="sech">Appareils</div>
@@ -229,6 +242,9 @@ input.nm{width:118px;padding:5px 9px;border:1px solid var(--line);border-radius:
         <div class="panel"><div class="ph"><h3>Navigateur</h3></div><div class="bars" id="b-browser"></div></div>
         <div class="panel"><div class="ph"><h3>Système</h3></div><div class="bars" id="b-os"></div></div>
         <div class="panel"><div class="ph"><h3>Écran</h3></div><div class="bars" id="b-scr"></div></div>
+        <div class="panel"><div class="ph"><h3>Fenêtre du navigateur</h3></div><div class="bars" id="b-vw"></div></div>
+        <div class="panel"><div class="ph"><h3>Thème de l'appareil</h3></div><div class="bars" id="b-theme"></div></div>
+        <div class="panel"><div class="ph"><h3>Connexion</h3></div><div class="bars" id="b-conn"></div></div>
       </div>
     </section>
 
@@ -240,12 +256,17 @@ input.nm{width:118px;padding:5px 9px;border:1px solid var(--line);border-radius:
         <div class="panel"><div class="ph"><h3>Langue</h3></div><div class="bars" id="b-lang"></div></div>
         <div class="panel"><div class="ph"><h3>Site</h3></div><div class="bars" id="b-site"></div></div>
         <div class="panel"><div class="ph"><h3>Opérateur</h3></div><div class="bars" id="b-isp"></div></div>
+        <div class="panel"><div class="ph"><h3>Campagnes (UTM)</h3></div><div class="bars" id="b-utm"></div></div>
       </div>
     </section>
 
     <section class="sec" id="s-eng"><div class="sech">Engagement</div>
       <div class="grid3">
         <div class="panel"><div class="ph"><h3>Fiches et pages les plus vues</h3></div><div class="bars" id="b-pages"></div></div>
+        <div class="panel"><div class="ph"><h3>Temps passé par page</h3><small>moyenne par visite</small></div><div class="bars" id="b-ptime"></div></div>
+        <div class="panel"><div class="ph"><h3>Actions des visiteurs</h3></div><div class="bars" id="b-act"></div></div>
+        <div class="panel"><div class="ph"><h3>Profondeur de lecture</h3></div><div class="bars" id="b-scroll"></div></div>
+        <div class="panel"><div class="ph"><h3>Vitesse de chargement</h3></div><div class="bars" id="b-load"></div></div>
         <div class="panel"><div class="ph"><h3>Nouveaux / revenus</h3></div><div class="bars" id="b-ret"></div></div>
         <div class="panel"><div class="ph"><h3>Durée de visite</h3></div><div class="bars" id="b-dur"></div></div>
         <div class="panel"><div class="ph"><h3>Heures de visite</h3></div><div class="bars" id="b-hour"></div></div>
@@ -257,7 +278,7 @@ input.nm{width:118px;padding:5px 9px;border:1px solid var(--line);border-radius:
     </section>
 
     <section class="sec" id="s-log"><div class="sech">Journal complet</div>
-      <div class="tw"><table><thead><tr><th>Statut</th><th>Connexion</th><th>Visiteur</th><th>Site</th><th>Appareil</th><th>Système</th><th>Navigateur</th><th>Durée</th><th>Pages</th><th>Écran</th><th>Langue</th><th>Lieu</th><th>IP</th><th>Opérateur</th><th>Provenance</th><th>Visite n°</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>Statut</th><th>Connexion</th><th>Visiteur</th><th>Site</th><th>Appareil</th><th>Système</th><th>Navigateur</th><th>Durée</th><th>Pages</th><th>Écran</th><th>Langue</th><th>Lieu</th><th>IP</th><th>Opérateur</th><th>Provenance</th><th>Visite n°</th><th>Défilement</th><th>Actions</th><th>Fenêtre</th><th>Thème</th><th>Réseau</th><th>UTM</th><th>Chargement</th></tr></thead><tbody id="rows"></tbody></table></div>
     </section>
   </div>
 </div>
@@ -288,13 +309,26 @@ async function api(key){
   const j=await r.json(); if(j.error) throw new Error("auth"); return j;
 }
 function toRows(d){
-  return d.sessions.map(r=>({id:r[0],sid:r[0],visitor:r[1],created_at:new Date(+r[2]).toISOString(),last_seen:new Date(+r[3]||+r[2]).toISOString(),seconds:+r[4]||0,pages:+r[5]||1,ip:r[6]||"",city:r[7]||"",country:r[8]||"",isp:r[9]||"",device:r[10]||"?",browser:r[11]||"?",os:r[12]||"?",screen:r[13]||"",lang:r[14]||"",tz:r[15]||"",referrer:r[16]||"direct",n:+r[17]||1,site:r[18]||"catalogue"}));
+  const ev={}, nv={};
+  (d.views||[]).forEach(v=>{const s=v[1],p=String(v[3]||"");(ev[s]=ev[s]||[]);if(p[0]==="@")ev[s].push(p.slice(1).split("|"));else nv[s]=(nv[s]||0)+1});
+  return d.sessions.map(r=>{
+    const e=ev[r[0]]||[]; let sc="",clicks=[],env=[],pt={};
+    e.forEach(x=>{
+      if(x[0]==="sc"){const n=+x[1];if(!isNaN(n)&&(sc===""||n>sc))sc=n}
+      else if(x[0]==="act"){if(x[1]&&clicks.indexOf(x[1])<0)clicks.push(x[1])}
+      else if(x[0]==="env"){env=x}
+      else if(x[0]==="t"){const s=+x[2];if(x[1]&&s>0)pt[x[1]]=(pt[x[1]]||0)+s}
+    });
+    const hasV=e.length>0||nv[r[0]];
+    return {id:r[0],sid:r[0],visitor:r[1],created_at:new Date(+r[2]).toISOString(),last_seen:new Date(+r[3]||+r[2]).toISOString(),seconds:+r[4]||0,pages:hasV?1+(nv[r[0]]||0):(+r[5]||1),ip:r[6]||"",city:r[7]||"",country:r[8]||"",isp:r[9]||"",device:r[10]||"?",browser:r[11]||"?",os:r[12]||"?",screen:r[13]||"",lang:r[14]||"",tz:r[15]||"",referrer:r[16]||"direct",n:+r[17]||1,site:r[18]||"catalogue",
+      scroll:sc,clicks:clicks.join(", "),theme:env[1]||"",conn:env[2]||"",utm:env[3]||"",load_ms:+env[4]||0,viewport:env[5]||"",ptime:pt};
+  });
 }
 function setRange(q){
   const t=tday(Date.now()); curQ=q;
   if(q==="today") d1=d2=t; else if(q==="7"){d1=addDays(t,-6);d2=t} else if(q==="30"){d1=addDays(t,-29);d2=t} else {d1="all";d2=t}
 }
-const hay=v=>[v.device,v.os,v.browser,v.country,v.city,v.referrer,v.lang,v.site,v.isp,names[v.visitor],v._r].join(" ").toLowerCase();
+const hay=v=>[v.device,v.os,v.browser,v.country,v.city,v.referrer,v.lang,v.site,v.isp,names[v.visitor],v._r,v.clicks,v.theme,v.conn,v.utm].join(" ").toLowerCase();
 function filt(){
   const sv={}; all.slice().sort((a,b)=>a.created_at<b.created_at?-1:1).forEach(v=>{v._r=sv[v.visitor]?"Revenu":"Nouveau";sv[v.visitor]=1});
   data=d1==="all"?all.slice():all.filter(v=>{const k=tday(v.created_at);return k>=d1&&k<=d2});
@@ -379,9 +413,11 @@ function render(){
   const back=Object.values(counts).filter(n=>n>1).length;
   const tot=data.reduce((a,v)=>a+sdur(v),0), withD=data.filter(v=>sdur(v)>0).length;
   const pg=data.reduce((a,v)=>a+v.pages,0);
+  const sc=data.filter(v=>v.scroll!=="").map(v=>+v.scroll), ct=data.filter(v=>v.clicks).length;
+  const avgSc=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null;
   $("#today").textContent=new Date().toLocaleDateString("fr-FR",{timeZone:TZN,weekday:"long",day:"numeric",month:"long"});
   $("#lead").innerHTML=data.length
-    ?`<span class="hl">${td} visite${td>1?"s":""}</span> aujourd'hui, <span class="hl">${uniq} visiteur${uniq>1?"s":""} unique${uniq>1?"s":""}</span> sur la période${back?`, dont <span class="hl">${back} revenu${back>1?"s":""}</span>`:""}.`
+    ?`<span class="hl">${td} visite${td>1?"s":""}</span> aujourd'hui, <span class="hl">${uniq} visiteur${uniq>1?"s":""} unique${uniq>1?"s":""}</span> sur la période${back?`, dont <span class="hl">${back} revenu${back>1?"s":""}</span>`:""}.${ct?` <span class="wr">${ct} ${ct>1?"personnes ont":"personne a"} fait une action.</span>`:""}`
     :`Aucune visite sur cette période${qtxt?" avec ce filtre":""}.`;
   $("#bigv").textContent=data.length; $("#vsub").textContent="sur la période · "+td+" aujourd'hui";
   $("#n-vis").textContent=uniq; $("#n-log").textContent=data.length;
@@ -391,7 +427,7 @@ function render(){
   const de=Object.entries(dev).sort((a,b)=>b[1]-a[1]);
   $("#seq").innerHTML=de.map(([k,n])=>{const c=colors[k]||extra[xi++%3];return `<i style="flex:${n};background:${c}" title="${esc(k)}"></i>`}).join("")||'<i style="flex:1;background:#232823"></i>'; xi=0;
   $("#leg").innerHTML=de.map(([k,n])=>{const c=colors[k]||extra[xi++%3];return `<div><em style="background:${c}"></em><span>${esc(k)}</span><b>${n}</b><u>${Math.round(n/data.length*100)} %</u></div>`}).join("")||'<span class="none">Aucune donnée</span>';
-  $("#foot").innerHTML=`<span>Temps total <b>${fdur(tot)}</b></span><span>Pages vues <b>${pg}</b></span><span>Revenus <b>${back}</b></span>`;
+  $("#foot").innerHTML=`<span>Temps total <b>${fdur(tot)}</b></span><span>Pages vues <b>${pg}</b></span><span>Actions <b>${ct}</b></span><span>Revenus <b>${back}</b></span>`;
 
   let labels=[],cnt=[];
   if(d1!=="all"&&d1===d2){labels=[...Array(24).keys()].map(h=>h+"h");cnt=labels.map(()=>0);data.forEach(v=>cnt[thour(v.created_at)]++);$("#ct").textContent="Visites par heure";$("#csub").textContent="chaque point = une heure avec des visites"}
@@ -399,22 +435,34 @@ function render(){
     const n=Math.max(2,Math.min(120,Math.round((new Date(b)-new Date(a))/864e5)+1));for(let i=0;i<n;i++)labels.push(addDays(a,i));
     const mp={};data.forEach(v=>{const k=tday(v.created_at);mp[k]=(mp[k]||0)+1});cnt=labels.map(k=>mp[k]||0);$("#ct").textContent="Visites par jour";$("#csub").textContent="chaque point = une journée avec des visites"}
   $("#chart").innerHTML=area(labels,cnt);
-  $("#stats").innerHTML=[["Visiteurs uniques",uniq,""],["Durée moyenne",withD?fdur(tot/withD):"–",""],["Pages par visite",data.length?(pg/data.length).toFixed(1):"–","warn"]].map(([t,n,c])=>`<div class="st ${c}"><small>${t}</small><b>${n}</b></div>`).join("");
+  $("#stats").innerHTML=[["Visiteurs uniques",uniq,""],["Durée moyenne",withD?fdur(tot/withD):"–",""],["Défilement moyen",avgSc==null?"–":avgSc+" %","warn"]].map(([t,n,c])=>`<div class="st ${c}"><small>${t}</small><b>${n}</b></div>`).join("");
 
   bars("#b-device","device");bars("#b-browser","browser");bars("#b-os","os");bars("#b-scr",v=>v.screen||"?");
   bars("#b-country",v=>v.country||"inconnu");bars("#b-city",v=>v.city||"inconnue");bars("#b-ref","referrer");bars("#b-lang",v=>(v.lang||"").toLowerCase());bars("#b-site","site");bars("#b-isp",v=>v.isp||"inconnu");
   bars("#b-ret","_r");
+  bars("#b-vw",v=>v.viewport||"inconnue");bars("#b-theme",v=>v.theme||"inconnu");bars("#b-conn",v=>v.conn||"inconnue");bars("#b-utm",v=>v.utm||"aucune");
+  bars("#b-load",v=>{const l=v.load_ms;return !l?"inconnu":l<1000?"moins de 1 s":l<2000?"1 – 2 s":l<4000?"2 – 4 s":"plus de 4 s"});
+  bars("#b-scroll",v=>{if(v.scroll==="")return"inconnu";const s=+v.scroll;return s>=75?"75 – 100 %":s>=50?"50 – 74 %":s>=25?"25 – 49 %":"0 – 24 %"});
+  const acts={}; data.forEach(v=>String(v.clicks||"").split(", ").filter(Boolean).forEach(k=>acts[k]=(acts[k]||0)+1)); barsFrom("#b-act",acts);
+  const ptm={}, ptn={}; data.forEach(v=>Object.entries(v.ptime||{}).forEach(([p,s])=>{ptm[p]=(ptm[p]||0)+s;ptn[p]=(ptn[p]||0)+1}));
+  const ptl=Object.entries(ptm).map(([p,s])=>[p,s/ptn[p]]).sort((a,b)=>b[1]-a[1]).slice(0,8), pmx=ptl[0]?ptl[0][1]:1;
+  $("#b-ptime").innerHTML=ptl.map(([p,a])=>`<div><span title="${esc(p)}">${esc(p)}</span><u style="width:${Math.max(5,a/pmx*100)}%"></u><b>${fdur(a)}</b></div>`).join("")||'<span class="none">Aucune donnée</span>';
+  const byV={}; data.forEach(v=>{const o=byV[v.visitor]||(byV[v.visitor]={id:v.visitor,sc:-1,t:0,v});if(v.scroll!==""&&+v.scroll>o.sc)o.sc=+v.scroll;o.t+=sdur(v);if(TS(v)>TS(o.v))o.v=v});
+  const who=o=>names[o.id]?esc(names[o.id]):"Visiteur "+esc(short(o.id));
+  const topList=(el,arr,val,fmt)=>{const mx=arr.length?val(arr[0]):1;$(el).innerHTML=arr.map((o,i)=>`<div class="r"><i>${i+1}</i><div><b>${who(o)}</b><small>${esc(o.v.device)} · ${esc(place(o.v))}</small></div><em>${fmt(val(o))}</em><u style="width:${Math.max(4,val(o)/(mx||1)*100)}%"></u></div>`).join("")||'<div class="none">Aucune donnée</div>'};
+  topList("#top-sc",Object.values(byV).filter(o=>o.sc>=0).sort((a,b)=>b.sc-a.sc).slice(0,5),o=>o.sc,x=>x+" %");
+  topList("#top-tm",Object.values(byV).filter(o=>o.t>0).sort((a,b)=>b.t-a.t).slice(0,5),o=>o.t,fdur);
   bars("#b-dur",v=>{const s=sdur(v);return !s?"inconnue":s<10?"moins de 10 s":s<60?"10 – 59 s":s<300?"1 – 5 min":"plus de 5 min"});
   bars("#b-hour",v=>{const h=thour(v.created_at);return h+"h – "+(h+1)+"h"});
   const sids=new Set(data.map(v=>v.sid)), pm={};
-  ((DATA&&DATA.views)||[]).forEach(v=>{if(sids.has(v[1])&&v[3])pm[v[3]]=(pm[v[3]]||0)+1}); barsFrom("#b-pages",pm);
+  ((DATA&&DATA.views)||[]).forEach(v=>{if(sids.has(v[1])&&v[3])String(v[3])[0]!=="@"&&(pm[v[3]]=(pm[v[3]]||0)+1)}); barsFrom("#b-pages",pm);
 
   const vm={};
   data.forEach(v=>{const k=v.visitor||"?";const o=vm[k]||(vm[k]={id:k,n:0,t:0,ts:0,device:"",v});o.n++;o.t+=sdur(v);if(!o.device)o.device=v.device;if(TS(v)>o.ts){o.ts=TS(v);o.v=v}});
   const list=Object.values(vm).sort((a,b)=>b.ts-a.ts);
   $("#vrows").innerHTML=list.map(o=>`<tr><td><span class="badge off" data-st="${o.ts}">Hors ligne</span></td><td><span class="ago" data-ago="${o.ts}">${ago(o.ts)}</span><small>${fdate(o.ts)}</small></td><td>${nameCell(o)}</td><td>${esc(o.device)}</td><td><b>${o.n}</b></td><td>${fdur(o.t)}</td><td>${fdur(o.t/o.n)}</td><td>${esc(place(o.v))}</td></tr>`).join("")||`<tr><td colspan="8" class="none">Aucune visite sur cette période</td></tr>`;
   const ids=new Set(data.map(v=>v.id));
-  $("#rows").innerHTML=data.slice(0,500).map(v=>`<tr class="${seen&&!seen.has(v.id)?"new":""}"><td><span class="badge off" data-st="${TS(v)}">Hors ligne</span></td><td><span class="ago" data-ago="${TS(v)}">${ago(TS(v))}</span><small>${fdate(v.created_at)}</small></td><td>${names[v.visitor]?`<b>${esc(names[v.visitor])}</b>`:`<code>${esc(short(v.visitor))}</code>`}</td><td>${esc(v.site)}</td><td>${esc(v.device)}</td><td>${esc(v.os)}</td><td>${esc(v.browser)}</td><td>${fdur(sdur(v))}</td><td>${v.pages}</td><td>${esc(v.screen||"–")}</td><td>${esc(v.lang||"–")}</td><td>${esc(place(v))}</td><td>${esc(v.ip||"–")}</td><td>${esc(v.isp||"–")}</td><td>${esc(v.referrer)}</td><td>${v.n}</td></tr>`).join("")||`<tr><td colspan="16" class="none">Aucune visite sur cette période</td></tr>`;
+  $("#rows").innerHTML=data.slice(0,500).map(v=>`<tr class="${seen&&!seen.has(v.id)?"new":""}"><td><span class="badge off" data-st="${TS(v)}">Hors ligne</span></td><td><span class="ago" data-ago="${TS(v)}">${ago(TS(v))}</span><small>${fdate(v.created_at)}</small></td><td>${names[v.visitor]?`<b>${esc(names[v.visitor])}</b>`:`<code>${esc(short(v.visitor))}</code>`}</td><td>${esc(v.site)}</td><td>${esc(v.device)}</td><td>${esc(v.os)}</td><td>${esc(v.browser)}</td><td>${fdur(sdur(v))}</td><td>${v.pages}</td><td>${esc(v.screen||"–")}</td><td>${esc(v.lang||"–")}</td><td>${esc(place(v))}</td><td>${esc(v.ip||"–")}</td><td>${esc(v.isp||"–")}</td><td>${esc(v.referrer)}</td><td>${v.n}</td><td>${v.scroll!==""?v.scroll+" %":"–"}</td><td>${esc(v.clicks||"–")}</td><td>${esc(v.viewport||"–")}</td><td>${esc(v.theme||"–")}</td><td>${esc(v.conn||"–")}</td><td>${esc(v.utm||"–")}</td><td>${v.load_ms?v.load_ms+" ms":"–"}</td></tr>`).join("")||`<tr><td colspan="23" class="none">Aucune visite sur cette période</td></tr>`;
   seen=ids; tick();
   $$("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.q===curQ));
   $$("#chips .chip").forEach(b=>b.classList.toggle("on",!!qtxt&&b.dataset.f.toLowerCase()===qtxt.toLowerCase()));
@@ -451,8 +499,8 @@ document.addEventListener("click",e=>{
   render();
 });
 $("#csv").onclick=()=>{
-  const h=["created_at","site","visitor","device","os","browser","screen","lang","city","country","ip","isp","referrer","seconds","pages","visit_n"];
-  const csv=[h.join(";")].concat(data.map(v=>[v.created_at,v.site,names[v.visitor]||v.visitor,v.device,v.os,v.browser,v.screen,v.lang,v.city,v.country,v.ip,v.isp,v.referrer,v.seconds,v.pages,v.n].map(x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"').join(";"))).join("\n");
+  const h=["created_at","site","visitor","device","os","browser","screen","lang","city","country","ip","isp","referrer","seconds","pages","visit_n","scroll","actions","viewport","theme","conn","utm","load_ms"];
+  const csv=[h.join(";")].concat(data.map(v=>[v.created_at,v.site,names[v.visitor]||v.visitor,v.device,v.os,v.browser,v.screen,v.lang,v.city,v.country,v.ip,v.isp,v.referrer,v.seconds,v.pages,v.n,v.scroll,v.clicks,v.viewport,v.theme,v.conn,v.utm,v.load_ms].map(x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"').join(";"))).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="visites-"+d1+"_"+d2+".csv";a.click();
 };
 })();

@@ -64,4 +64,65 @@
     var n = pageName(); if (n === last) return; last = n;
     if (started) send({ t: 'view', page: n, dur: active });
   });
+  // ---- mesures détaillées : envoyées comme évènements « @... » (le tableau de bord les décode) ----
+  function ev(x) { if (started) send({ t: 'view', page: '@' + x, dur: active }); }
+  function clean(x) { return String(x == null ? '' : x).replace(/\|/g, '').slice(0, 60); }
+
+  // environnement : thème, connexion, campagne UTM, vitesse de chargement, taille de fenêtre
+  setTimeout(function () {
+    try {
+      var th = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'sombre' : 'clair';
+      var cn = (navigator.connection && navigator.connection.effectiveType) || '?';
+      var q = new URLSearchParams(location.search);
+      var utm = [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join('/');
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var ld = nav ? Math.round(nav.loadEventEnd || nav.domContentLoadedEventEnd || 0) : 0;
+      ev('env|' + th + '|' + cn + '|' + clean(utm) + '|' + ld + '|' + innerWidth + 'x' + innerHeight);
+    } catch (e) {}
+  }, 3500);
+
+  // défilement : plus grand % de la page parcouru
+  var maxSc = 0, scSent = {}, scTimer = 0, scFinal = -1;
+  function scrollPct() {
+    var d = document.documentElement, h = Math.max(d.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    return h > 0 ? Math.min(100, Math.round((window.pageYOffset + innerHeight) / h * 100)) : 0;
+  }
+  function chkScroll() {
+    var p = scrollPct(); if (p > maxSc) maxSc = p;
+    [10, 25, 50, 75, 95].forEach(function (m) { if (maxSc >= m && !scSent[m]) { scSent[m] = 1; ev('sc|' + m); } });
+  }
+  addEventListener('scroll', function () { if (!scTimer) scTimer = setTimeout(function () { scTimer = 0; chkScroll(); }, 300); }, { passive: true });
+  setTimeout(chkScroll, 4000);
+
+  // temps passé sur chaque page / fiche
+  var pgName = pageName(), pgStart = 0;
+  function leave() {
+    var s = active - pgStart;
+    if (started && s >= 2) { ev('t|' + clean(pgName) + '|' + s); pgStart = active; }
+  }
+  addEventListener('hashchange', function () {
+    var n = pageName(); if (n === pgName) return;
+    leave(); pgName = n; pgStart = active; setTimeout(chkScroll, 800);
+  });
+  function flush() {
+    leave(); chkScroll();
+    if (started && maxSc > 0 && maxSc !== scFinal && !scSent[maxSc]) { scFinal = maxSc; ev('sc|' + maxSc); }
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); });
+  addEventListener('pagehide', flush);
+
+  // actions : appel, e-mail, WhatsApp, lien externe, bouton (une fois par action et par visite)
+  var acted = {};
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('a,button') : null; if (!el) return;
+    var h = el.getAttribute('href') || '', label = '';
+    if (/^tel:/i.test(h)) label = 'Appel';
+    else if (/^mailto:/i.test(h)) label = 'E-mail';
+    else if (/wa\.me|whatsapp/i.test(h)) label = 'WhatsApp';
+    else if (/^https?:/i.test(h) && h.indexOf(location.host) < 0) { try { label = 'Lien externe : ' + new window.URL(h).hostname; } catch (x) {} }
+    else if (h.charAt(0) === '#') return;
+    else { var tx = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 28); if (tx) label = 'Bouton : ' + tx; }
+    label = clean(label);
+    if (!label || acted[label]) return; acted[label] = 1; ev('act|' + label);
+  }, true);
 })();
