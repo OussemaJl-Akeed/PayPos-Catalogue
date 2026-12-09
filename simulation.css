@@ -90,3 +90,5 @@
 .ppc-hero .k1{right:250px;height:calc(100% - 36px)}
 .ppc-hero .k2{right:60px;height:calc(100% - 56px)}
 @media(max-width:900px){.ppc-hero{height:240px;padding:0 24px}.ppc-hero .k1{display:none}.ppc-hero .k2{right:14px;height:calc(100% - 36px);opacity:.55}}
+
+.ppc-group:first-child{margin-top:20px}

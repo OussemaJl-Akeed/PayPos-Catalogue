@@ -3,13 +3,18 @@
    (auto.js doit rester chargé : il complète window.PRODUCTS). */
 (function () {
   var ROOT = document.getElementById('pp-cat'); if (!ROOT) return;
-  var P = window.PRODUCTS || [], SHOW = 4, CONTACT = 'Pour plus d\'informations, contactez PayPos.';
+  var P = window.PRODUCTS || [], SHOW = 3, CONTACT = 'Pour plus d\'informations, contactez PayPos.';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var CH = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
   var PHONE = '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2M9.5 8.5a3.5 3.5 0 0 1 5 0M8 6.5a5.8 5.8 0 0 1 8 0"/></svg>';
   var MATS = {p12: 'B2823', p01: 'B2184', p02: 'B2207', p03: 'B2361', p04: 'B2395', p05: 'B2458', p06: 'B2512', p07: 'B2539', p08: 'B2603', p09: 'B2641', p10: 'B2718', p11: 'B2776', t01: 'T3104', t02: 'T3127', t03: 'T3189', t04: 'T3242', t05: 'T3306', t06: 'T3371', t07: 'T3418', t08: 'T3465', t09: 'T3529', t10: 'T3584', t11: 'T3647', t12: 'T3692', t13: 'T3758', t14: 'T3803', t15: 'T3861', t16: 'T3917', t17: 'T4032', t18: 'T4075', softpos: 'S5120'};
   var mat = function (p) { return MATS[p.id] || String(p.id).toUpperCase(); };
-  var imgUrl = function (id, n) { return 'img/' + id + '/' + n + '.jpg'; };
+  // PNG détouré (fond transparent) en priorité ; repli automatique sur le JPG d'origine si le PNG n'existe pas
+  var imgUrl = function (id, n) { return 'img/' + id + '/' + n + '.png'; };
+  ROOT.addEventListener('error', function (e) {
+    var t = e.target; if (!t || t.tagName !== 'IMG' || !/\/\d+\.png$/.test(t.src)) return;
+    t.src = t.src.replace(/\.png$/, '.jpg');
+  }, true);
   var size = function (p) { var m = /(\d+(?:\.\d+)?)"/.exec(p.n); return m ? parseFloat(m[1]) : 0; };
   var isTpe = function (p) { return p.c === 'bancaire' || p.c === 'non-bancaire' || p.c === 'unattended'; };
 
@@ -31,6 +36,7 @@
       ['Configuration', 'Modifiable sur demande']]
   }];
 
+  var SCOPE = ROOT.getAttribute('data-scope') || '';
   var GROUPS = [
     {
       id: 'bornes', t: 'Bornes', d: 'Bornes en libre-service pour encaisser, informer et déposer du cash.', cats: [
@@ -50,6 +56,8 @@
       ]
     }
   ];
+
+  if (SCOPE) GROUPS = GROUPS.filter(function (g) { return g.id === SCOPE; });
 
   function card(p) {
     var ph = p.n_img > 0 ? '<img src="' + imgUrl(p.id, 1) + '" alt="' + esc(p.n) + '" loading="lazy">' : PHONE;
@@ -71,10 +79,10 @@
     return '<section class="ppc-cat" id="cat-' + c.id + '"><header><h3>' + esc(c.t) + '</h3><p>' + esc(c.d) + '</p>' + (items.length ? '<small>' + items.length + ' modèle' + (items.length > 1 ? 's' : '') + '</small>' : '') + '</header>' + env + body + '</section>';
   }
 
-  var nav = '<nav class="ppc-nav"><div class="row">' + GROUPS.map(function (g) { return '<b>' + esc(g.t) + '</b>' + g.cats.map(function (c) { return '<a href="#cat-' + c.id + '">' + esc(c.t) + '</a>'; }).join(''); }).join('') + '</div></nav>';
+  var nav = '<nav class="ppc-nav"><div class="row">' + GROUPS.map(function (g) { return (SCOPE ? '' : '<b>' + esc(g.t) + '</b>') + g.cats.map(function (c) { return '<a href="#cat-' + c.id + '">' + esc(c.t) + '</a>'; }).join(''); }).join('') + '</div></nav>';
   ROOT.className = (ROOT.className + ' ppc').trim();
   var HERO = '<div class="ppc-hero"><div class="tx"><h3>Bornes en libre-service</h3><p>Encaisser, informer, déposer du cash : des bornes adaptées à chaque métier.</p></div><img class="k k1" src="img/hero/red.png" alt=""><img class="k k2" src="img/hero/green.png" alt=""></div>';
-  ROOT.innerHTML = nav + GROUPS.map(function (g) { return '<div class="ppc-group" id="grp-' + g.id + '"><h2>' + esc(g.t) + '</h2><p>' + esc(g.d) + '</p>' + (g.id === 'bornes' ? HERO : '') + g.cats.map(section).join('') + '</div>'; }).join('');
+  ROOT.innerHTML = nav + GROUPS.map(function (g) { return '<div class="ppc-group" id="grp-' + g.id + '">' + (SCOPE ? '' : '<h2>' + esc(g.t) + '</h2><p>' + esc(g.d) + '</p>') + (g.id === 'bornes' && !SCOPE ? HERO : '') + g.cats.map(section).join('') + '</div>'; }).join('');
 
   // images d'environnement : affichées dès qu'un fichier existe, sinon l'espace réservé reste visible
   Array.prototype.forEach.call(ROOT.querySelectorAll('.ppc-env[data-env]'), function (el) {
