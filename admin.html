@@ -374,7 +374,7 @@ async function load(){
 function renderLive(){
   const on=all.filter(isOn).sort((a,b)=>TS(b)-TS(a));
   $("#n-on").textContent=on.length; $("#n-on").className="badge "+(on.length?"on":"off");
-  $("#onl").innerHTML=on.map(v=>`<div class="vc"><div class="t"><span class="badge on">En ligne</span>${names[v.visitor]?esc(names[v.visitor]):"Visiteur "+esc(short(v.visitor))}</div><div class="m">${esc(v.device)} · ${esc(v.os)} · ${esc(v.browser)}</div><div class="m">${esc(place(v))} · via ${esc(v.referrer)} · ${esc(v.site)}</div><div class="tm"><span>Sur le site depuis</span><b data-live="${esc(v.sid)}">${fdur(liveSecs(v))}</b></div></div>`).join("")||`<div class="none">Personne en ligne pour le moment.${all.length?" Dernière connexion : "+ago(Math.max(...all.map(TS))):""}</div>`;
+  $("#onl").innerHTML=on.map(v=>`<div class="vc"><div class="t"><span class="badge on">En ligne</span>${names[v.visitor]?esc(names[v.visitor]):"Visiteur "+esc(short(v.visitor))}</div><div class="m">${esc(v.device)} · ${esc(v.os)} · ${esc(v.browser)}</div><div class="m">${esc(place(v))} · via ${esc(v.referrer)} · ${esc(v.site)}</div><div class="tm"><span>Sur le site depuis</span><b data-live="${esc(v.sid)}">${fdur(liveSecs(v))}</b></div><div class="tm" style="border-top:0;margin-top:0"><span>Défilement</span><b>${v.scroll!==""&&v.scroll!=null?esc(v.scroll)+" %":"–"}</b></div></div>`).join("")||`<div class="none">Personne en ligne pour le moment.${all.length?" Dernière connexion : "+ago(Math.max(...all.map(TS))):""}</div>`;
 }
 function tick(){
   const m=new Map(all.map(v=>[v.sid,v]));
