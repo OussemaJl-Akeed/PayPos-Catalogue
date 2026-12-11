@@ -85,11 +85,18 @@
       }
     ];
     if (SCOPE) GROUPS = GROUPS.filter(function (g) { return g.id === SCOPE; });
+    // une seule grille par groupe ; la catégorie devient une étiquette + un filtre
+    SHOW = 99; ROOT.classList.add('ppc-cur');
+    GROUPS = GROUPS.map(function (g) {
+      var all = [];
+      g.cats.forEach(function (c) { c.items.forEach(function (p) { var q = {}; for (var k in p) q[k] = p[k]; q.catId = c.id; q.catT = c.t; all.push(q); }); });
+      return { id: g.id, t: g.t, d: g.d, filters: g.cats, cats: [{ id: g.id + '-all', t: g.t, d: g.d, items: all }] };
+    });
   }
 
   function card(p) {
     var ph = p.n_img > 0 ? '<img src="' + imgUrl(p.id, 1) + '" alt="' + esc(p.n) + '" loading="lazy">' : PHONE;
-    return '<article class="ppc-card" data-id="' + esc(p.id) + '"><div class="ppc-ph"><span class="ppc-mat">' + esc(mat(p)) + '</span>' + ph + '</div><div class="ppc-bd"><h4>' + esc(p.n) + '</h4><p>' + esc(p.s) + '</p><div class="ct">' + CONTACT + '</div><div class="bt"><button class="ppc-btn" type="button" data-act="detail" aria-expanded="false">Voir le détail ' + CH + '</button></div></div><div class="ppc-detail" hidden></div></article>';
+    return '<article class="ppc-card" data-id="' + esc(p.id) + '" data-cat="' + esc(p.catId || '') + '"><div class="ppc-ph"><span class="ppc-mat">' + esc(mat(p)) + '</span>' + ph + '</div><div class="ppc-bd">' + (p.catT ? '<span class="ppc-kind">' + esc(p.catT) + '</span>' : '') + '<h4>' + esc(p.n) + '</h4><p>' + esc(p.s) + '</p><div class="ct">' + CONTACT + '</div><div class="bt"><button class="ppc-btn" type="button" data-act="detail" aria-expanded="false">Voir le détail ' + CH + '</button></div></div><div class="ppc-detail" hidden></div></article>';
   }
 
   function detail(p) {
@@ -107,10 +114,11 @@
     return '<section class="ppc-cat" id="cat-' + c.id + '"><header><h3>' + esc(c.t) + '</h3><p>' + esc(c.d) + '</p>' + (items.length ? '<small>' + items.length + ' modèle' + (items.length > 1 ? 's' : '') + '</small>' : '') + '</header>' + env + body + '</section>';
   }
 
+  var navCur = '<nav class="ppc-nav"><div class="row">' + GROUPS.map(function (g) { return g.filters ? '<button type="button" class="on" data-flt="" data-g="' + g.id + '">Tous</button>' + g.filters.map(function (c) { return '<button type="button" data-flt="' + c.id + '" data-g="' + g.id + '">' + esc(c.t) + '</button>'; }).join('') : ''; }).join('') + '</div></nav>';
   var nav = '<nav class="ppc-nav"><div class="row">' + GROUPS.map(function (g) { return (SCOPE ? '' : '<b>' + esc(g.t) + '</b>') + g.cats.map(function (c) { return '<a href="#cat-' + c.id + '">' + esc(c.t) + '</a>'; }).join(''); }).join('') + '</div></nav>';
   ROOT.className = (ROOT.className + ' ppc').trim();
   var HERO = '<div class="ppc-hero"><div class="tx"><h3>Bornes en libre-service</h3><p>Encaisser, informer, déposer du cash : des bornes adaptées à chaque métier.</p></div><img class="k k1" src="img/hero/red.png" alt=""><img class="k k2" src="img/hero/green.png" alt=""></div>';
-  ROOT.innerHTML = nav + GROUPS.map(function (g) { return '<div class="ppc-group" id="grp-' + g.id + '">' + (SCOPE ? '' : '<h2>' + esc(g.t) + '</h2><p>' + esc(g.d) + '</p>') + (g.id === 'bornes' && !SCOPE ? HERO : '') + g.cats.map(section).join('') + '</div>'; }).join('');
+  ROOT.innerHTML = (ROOT.classList.contains('ppc-cur') ? navCur : nav) + GROUPS.map(function (g) { return '<div class="ppc-group" id="grp-' + g.id + '">' + (SCOPE ? '' : '<h2>' + esc(g.t) + '</h2><p>' + esc(g.d) + '</p>') + (g.id === 'bornes' && !SCOPE ? HERO : '') + g.cats.map(section).join('') + '</div>'; }).join('');
 
   // images d'environnement : affichées dès qu'un fichier existe, sinon l'espace réservé reste visible
   Array.prototype.forEach.call(ROOT.querySelectorAll('.ppc-env[data-env]'), function (el) {
@@ -141,6 +149,13 @@
   }
 
   ROOT.addEventListener('click', function (e) {
+    var fb = e.target.closest('.ppc-nav button[data-flt]');
+    if (fb) {
+      Array.prototype.forEach.call(ROOT.querySelectorAll('.ppc-nav button'), function (b) { b.classList.toggle('on', b === fb); });
+      closeAll(null);
+      Array.prototype.forEach.call(ROOT.querySelectorAll('.ppc-card'), function (c) { c.hidden = !!fb.dataset.flt && c.dataset.cat !== fb.dataset.flt; });
+      return;
+    }
     var th = e.target.closest('.ppc-th button');
     if (th) {
       var c = th.closest('.ppc-card'), id = c.dataset.id, g = c.querySelector('.ppc-gal');
