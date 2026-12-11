@@ -59,6 +59,34 @@
 
   if (SCOPE) GROUPS = GROUPS.filter(function (g) { return g.id === SCOPE; });
 
+  // Mode « sélection » (data-curated="1") : un seul modèle / une seule photo par type, sans galerie
+  if (ROOT.getAttribute('data-curated')) {
+    var ALL = P.concat(SOFTPOS, DOUBLE);
+    var pick = function (ids) {
+      return ids.map(function (id) { return ALL.filter(function (p) { return p.id === id; })[0]; })
+        .filter(Boolean).map(function (p) { var q = {}; for (var k in p) q[k] = p[k]; q.n_img = 1; return q; });
+    };
+    GROUPS = [
+      {
+        id: 'bornes', t: 'Bornes', d: 'Bornes en libre-service pour encaisser, informer et déposer du cash.', cats: [
+          { id: 'paiement', t: 'Borne de paiement', d: 'Visioconférence avec un agent, borne sur pied standard et borne anti-vandale.', items: pick(['p12', 'p01', 'p02']) },
+          { id: 'info', t: 'Borne d\'information', d: 'Écran tactile pour l\'information, la commande et le paiement : montage mural, desktop ou sur pied.', items: pick(['p10', 'p11']) },
+          { id: 'depot', t: 'Borne dépôt cash', d: 'Détection de faux billets, comptage et tri.', items: pick(['p08']) },
+          { id: 'depot-bulk', t: 'Borne dépôt cash en liasse', d: 'Dépôt de billets en liasse (bulk) avec coffre sécurisé.', items: pick(['p09']) }
+        ]
+      },
+      {
+        id: 'tpe', t: 'TPE', d: 'Terminaux de paiement bancaire, non bancaire, Soft POS et modèle 10 pouces.', cats: [
+          { id: 'bancaire', t: 'TPE bancaire', d: 'Terminal Android certifié EMV : puce, sans contact, piste magnétique et imprimante intégrée.', items: pick(['t06']) },
+          { id: 'non-bancaire', t: 'TPE non bancaire', d: 'Terminal Android pour factures, recharges et services : NFC, imprimante et scan.', items: pick(['t11']) },
+          { id: 'softpos', t: 'Solution Soft POS', d: 'Le smartphone Android devient un terminal de paiement sans contact.', items: pick(['softpos']) },
+          { id: 'tpe10', t: 'Modèle 10 pouces', d: 'Terminal de paiement tactile 10,1 pouces à poser.', items: pick(['p04']) }
+        ]
+      }
+    ];
+    if (SCOPE) GROUPS = GROUPS.filter(function (g) { return g.id === SCOPE; });
+  }
+
   function card(p) {
     var ph = p.n_img > 0 ? '<img src="' + imgUrl(p.id, 1) + '" alt="' + esc(p.n) + '" loading="lazy">' : PHONE;
     return '<article class="ppc-card" data-id="' + esc(p.id) + '"><div class="ppc-ph"><span class="ppc-mat">' + esc(mat(p)) + '</span>' + ph + '</div><div class="ppc-bd"><h4>' + esc(p.n) + '</h4><p>' + esc(p.s) + '</p><div class="ct">' + CONTACT + '</div><div class="bt"><button class="ppc-btn" type="button" data-act="detail" aria-expanded="false">Voir le détail ' + CH + '</button></div></div><div class="ppc-detail" hidden></div></article>';
