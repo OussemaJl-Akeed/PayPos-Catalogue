@@ -11,10 +11,11 @@
   var mat = function (p) { return MATS[p.id] || String(p.id).toUpperCase(); };
   // PNG détouré (fond transparent) en priorité ; repli automatique sur le JPG d'origine si le PNG n'existe pas
   var imgUrl = function (id, n) { return 'img/' + id + '/' + n + '.png'; };
-  ROOT.addEventListener('error', function (e) {
+  var imgFallback = function (e) {
     var t = e.target; if (!t || t.tagName !== 'IMG' || !/\/\d+\.png$/.test(t.src)) return;
     t.src = t.src.replace(/\.png$/, '.jpg');
-  }, true);
+  };
+  ROOT.addEventListener('error', imgFallback, true);
   var size = function (p) { var m = /(\d+(?:\.\d+)?)"/.exec(p.n); return m ? parseFloat(m[1]) : 0; };
   var isTpe = function (p) { return p.c === 'bancaire' || p.c === 'non-bancaire' || p.c === 'unattended'; };
 
@@ -35,6 +36,53 @@
       ['Options', 'Filtre de confidentialité, paiement cash (pièces et billets), imprimantes, onduleur (UPS), émission de cartes, combiné téléphonique, graphismes sur mesure, Wi-Fi'],
       ['Configuration', 'Modifiable sur demande']]
   }];
+
+  // modèles d'information présentés sur la page bornes (photos sans matricule ; fiche technique à compléter)
+  var INFO = [{
+    id: 'i02', nomat: 1, n: 'Borne d\'information tactile inclinée', s: 'Grand écran tactile incliné sur pied design.', tags: ['Écran tactile', 'Sur pied design'], n_img: 1, spec: []
+  }, {
+    id: 'i04', nomat: 1, n: 'Borne multifonction personnalisable', s: 'Borne personnalisable : écran tactile 22" et écran publicitaire 42".', tags: ['Multi-touch', 'Cash en option', 'Personnalisable'], n_img: 1, spec: []
+  }, {
+    id: 'i03', nomat: 1, n: 'Borne d\'information design galbée', s: 'Écran tactile et haut-parleurs intégrés, bandeaux lumineux.', tags: ['Écran tactile', 'Haut-parleurs', 'Bandeaux lumineux'], n_img: 1, spec: []
+  }];
+  // même fiche technique que la borne B2776 (demande : nafs contenu)
+  var REF = P.filter(function (p) { return p.id === 'p11'; })[0];
+  if (REF) INFO.forEach(function (q) { q.spec = (REF.spec || []).slice(); });
+  // la borne i04 reprend la fiche technique de sa borne sœur B2823
+  var REF2 = DOUBLE.filter(function (p) { return p.id === 'p12'; })[0];
+  INFO.forEach(function (q) { if (q.id === 'i04' && REF2) q.spec = (REF2.spec || []).slice(); });
+
+  // Utilisation : où chaque produit peut être utilisé (ligne ajoutée à la fiche « Caractéristiques »)
+  var USE_ID = {
+    p12: 'Banques, assurances, télécoms, administrations et agences : accueil, visioconférence avec un conseiller et opérations en libre-service',
+    i04: 'Banques, assurances, télécoms, administrations et agences : accueil, visioconférence avec un conseiller et opérations en libre-service',
+    p01: 'Administrations, transport, billetterie, assurances et lieux de service public : paiement de factures, amendes et abonnements',
+    p02: 'Stations-service, parkings, gares, centres de services et lieux publics : distribution et paiement en espèces, en libre-service',
+    p03: 'Commerces, pharmacies, restaurants et cafés : encaissement en espèces au comptoir, avec rendu de monnaie',
+    p04: 'Grandes surfaces et supermarchés, commerces de proximité, pharmacies, boulangeries et pâtisseries, restaurants et cafés, stations-service, hôtels, enseignes de distribution',
+    p05: 'Supermarchés, commerces de proximité, restauration rapide et enseignes de distribution : caisse en libre-service',
+    p06: 'Commerces, billetterie, parkings et points de vente : paiement en espèces avec rendu de pièces',
+    p07: 'Commerces, billetterie, parkings et points de vente : paiement en espèces avec rendu de pièces',
+    p08: 'Banques, établissements financiers, microfinance, bureaux de poste et grandes enseignes : dépôt d’espèces sécurisé avec détection des faux billets. Les livreurs peuvent y déposer leurs recettes encaissées',
+    p09: 'Banques, sociétés de transport de fonds et entreprises à fort volume d’espèces : dépôt et retrait en liasse',
+    p10: 'Administrations, hôpitaux, hôtels, centres commerciaux et établissements d’enseignement : information, orientation et commande',
+    p11: 'Stations-service, parkings, gares et espaces extérieurs : paiement et information accessibles en continu',
+    i02: 'Halls d’accueil, administrations, hôpitaux et centres commerciaux : information et orientation des visiteurs',
+    i03: 'Halls d’accueil, administrations, banques et centres commerciaux : information, orientation et service aux visiteurs',
+    softpos: 'Solution Soft POS : le smartphone Android devient un terminal de paiement sans contact. Commerçants, livreurs, artisans et agents sur le terrain'
+  };
+  var USE_C = {
+    'bancaire': 'Commerces, restaurants et cafés, pharmacies, hôtels et livraison à domicile : encaissement par carte bancaire',
+    'non-bancaire': 'Agents, points de vente et services de proximité : factures, recharges et paiements de services. Utilisable aussi en restauration (restaurants et cafés), pour la gestion des cartes cadeaux et la gestion de wallet (portefeuille électronique)',
+    'unattended': 'Distributeurs, bornes, parkings et équipements en libre-service : paiement sans surveillance'
+  };
+  [P, SOFTPOS, DOUBLE, INFO].forEach(function (list) {
+    list.forEach(function (q) {
+      var u = USE_ID[q.id] || USE_C[q.c]; if (!u) return;
+      q.spec = (q.spec || []).filter(function (r) { return r[0] !== 'Utilisation'; });
+      q.spec.push(['Utilisation', u]);
+    });
+  });
 
   var SCOPE = ROOT.getAttribute('data-scope') || '';
   var GROUPS = [
@@ -61,7 +109,7 @@
 
   // Mode « sélection » (data-curated="1") : un seul modèle / une seule photo par type, sans galerie
   if (ROOT.getAttribute('data-curated')) {
-    var ALL = P.concat(SOFTPOS, DOUBLE);
+    var ALL = P.concat(SOFTPOS, DOUBLE, INFO);
     var pick = function (ids) {
       return ids.map(function (id) { return ALL.filter(function (p) { return p.id === id; })[0]; })
         .filter(Boolean).map(function (p) { var q = {}; for (var k in p) q[k] = p[k]; q.n_img = 1; return q; });
@@ -69,18 +117,18 @@
     GROUPS = [
       {
         id: 'bornes', t: 'Bornes', d: 'Bornes en libre-service pour encaisser, informer et déposer du cash.', cats: [
-          { id: 'paiement', t: 'Borne de paiement', d: 'Visioconférence avec un agent, borne sur pied standard et borne anti-vandale.', items: pick(['p12', 'p01', 'p02']) },
+          { id: 'paiement', t: 'Borne de paiement', d: 'Visioconférence avec un agent, borne sur pied standard et borne anti-vandale.', items: pick(['p12', 'p01', 'p02', 'p04']) },
           { id: 'info', t: 'Borne d\'information', d: 'Écran tactile pour l\'information, la commande et le paiement : montage mural, desktop ou sur pied.', items: pick(['p10', 'p11']) },
           { id: 'depot', t: 'Borne dépôt cash', d: 'Détection de faux billets, comptage et tri.', items: pick(['p08']) },
           { id: 'depot-bulk', t: 'Borne dépôt cash en liasse', d: 'Dépôt de billets en liasse (bulk) avec coffre sécurisé.', items: pick(['p09']) }
         ]
       },
       {
-        id: 'tpe', t: 'TPE', d: 'Terminaux de paiement bancaire, non bancaire, Soft POS et modèle 10 pouces.', cats: [
+        id: 'tpe', t: 'TPE', d: 'Terminaux de paiement bancaire, non bancaire, Soft POS et unattended.', cats: [
           { id: 'bancaire', t: 'TPE bancaire', d: 'Terminal Android certifié EMV : puce, sans contact, piste magnétique et imprimante intégrée.', items: pick(['t06']) },
           { id: 'non-bancaire', t: 'TPE non bancaire', d: 'Terminal Android pour factures, recharges et services : NFC, imprimante et scan.', items: pick(['t11']) },
           { id: 'softpos', t: 'Solution Soft POS', d: 'Le smartphone Android devient un terminal de paiement sans contact.', items: pick(['softpos']) },
-          { id: 'tpe10', t: 'Modèle 10 pouces', d: 'Terminal de paiement tactile 10,1 pouces à poser.', items: pick(['p04']) }
+          { id: 'unattended', t: 'TPE unattended', d: 'Terminal de paiement non surveillé, à intégrer dans une borne ou un distributeur.', items: pick(['t17']) }
         ]
       }
     ];
@@ -96,13 +144,13 @@
 
   function card(p) {
     var ph = p.n_img > 0 ? '<img src="' + imgUrl(p.id, 1) + '" alt="' + esc(p.n) + '" loading="lazy">' : PHONE;
-    return '<article class="ppc-card" data-id="' + esc(p.id) + '" data-cat="' + esc(p.catId || '') + '"><div class="ppc-ph"><span class="ppc-mat">' + esc(mat(p)) + '</span>' + ph + '</div><div class="ppc-bd">' + (p.catT ? '<span class="ppc-kind">' + esc(p.catT) + '</span>' : '') + '<h4>' + esc(p.n) + '</h4><p>' + esc(p.s) + '</p><div class="ct">' + CONTACT + '</div><div class="bt"><button class="ppc-btn" type="button" data-act="detail" aria-expanded="false">Voir le détail ' + CH + '</button></div></div><div class="ppc-detail" hidden></div></article>';
+    return '<article class="ppc-card" data-id="' + esc(p.id) + '" data-cat="' + esc(p.catId || '') + '"><div class="ppc-ph">' + (p.nomat ? '' : '<span class="ppc-mat">' + esc(mat(p)) + '</span>') + '' + ph + '</div><div class="ppc-bd">' + (p.catT ? '<span class="ppc-kind">' + esc(p.catT) + '</span>' : '') + '<h4>' + esc(p.n) + '</h4><p>' + esc(p.s) + '</p><div class="ct">' + CONTACT + '</div><div class="bt"><button class="ppc-btn" type="button" data-act="detail" aria-expanded="false">Voir le détail ' + CH + '</button></div></div><div class="ppc-detail" hidden></div></article>';
   }
 
-  function detail(p) {
-    var n = p.n_img || 0, big = n > 0 ? '<img src="' + imgUrl(p.id, 1) + '" alt="' + esc(p.n) + '">' : PHONE;
+  function detail(p, maxPhotos) {
+    var n = maxPhotos ? Math.min(p.n_img || 0, maxPhotos) : (p.n_img || 0), big = n > 0 ? '<img src="' + imgUrl(p.id, 1) + '" alt="' + esc(p.n) + '">' : PHONE;
     var th = n > 1 ? '<div class="ppc-th">' + Array.from({ length: n }, function (_, i) { return '<button type="button" data-i="' + (i + 1) + '" class="' + (i ? '' : 'on') + '" aria-label="Photo ' + (i + 1) + '"><img src="' + imgUrl(p.id, i + 1) + '" alt=""></button>'; }).join('') + '</div>' : '';
-    var tags = '<div class="ppc-tags"><span class="mt">Matricule ' + esc(mat(p)) + '</span>' + (p.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>';
+    var tags = '<div class="ppc-tags">' + (p.nomat ? '' : '<span class="mt">Matricule ' + esc(mat(p)) + '</span>') + (p.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>';
     var spec = (p.spec || []).length ? '<div class="ppc-spec"><h5>Caractéristiques</h5><dl style="margin:0">' + p.spec.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></div>' : '';
     return '<div class="ppc-gal"><div class="big">' + big + '</div>' + th + '</div><div>' + tags + spec + '<div class="ppc-info">' + CONTACT + '</div><div class="ppc-actions"><button class="ppc-btn ghost" type="button" data-act="close">Fermer</button></div></div>';
   }
@@ -131,24 +179,24 @@
     Array.prototype.forEach.call(s.querySelectorAll('.ppc-card'), function (c, i) { if (i >= SHOW) c.hidden = true; });
   });
 
-  function closeAll(except) {
-    Array.prototype.forEach.call(ROOT.querySelectorAll('.ppc-card.open'), function (c) {
+  function closeAll(except, scope) {
+    Array.prototype.forEach.call((scope || ROOT).querySelectorAll('.ppc-card.open'), function (c) {
       if (c === except) return;
       c.classList.remove('open'); c.querySelector('.ppc-detail').hidden = true; c.querySelector('[data-act="detail"]').setAttribute('aria-expanded', 'false');
     });
   }
   function toggle(c) {
-    var willOpen = !c.classList.contains('open'); closeAll(willOpen ? c : null);
+    var willOpen = !c.classList.contains('open'); closeAll(willOpen ? c : null, c.closest('.ppc') || ROOT);
     var d = c.querySelector('.ppc-detail');
     if (willOpen) {
-      if (!d.innerHTML) d.innerHTML = detail(P.concat(SOFTPOS, DOUBLE).filter(function (p) { return p.id === c.dataset.id; })[0]);
+      if (!d.innerHTML) d.innerHTML = detail(P.concat(SOFTPOS, DOUBLE, INFO).filter(function (p) { return p.id === c.dataset.id; })[0], +(c.closest('[data-photos]') || { dataset: {} }).dataset.photos || 0);
       c.classList.add('open'); d.hidden = false;
       setTimeout(function () { c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
     } else { c.classList.remove('open'); d.hidden = true; }
     c.querySelector('[data-act="detail"]').setAttribute('aria-expanded', String(willOpen));
   }
 
-  ROOT.addEventListener('click', function (e) {
+  function onClick(e) {
     var fb = e.target.closest('.ppc-nav button[data-flt]');
     if (fb) {
       Array.prototype.forEach.call(ROOT.querySelectorAll('.ppc-nav button'), function (b) { b.classList.toggle('on', b === fb); });
@@ -176,5 +224,69 @@
         b.firstChild.nodeValue = 'Voir plus (' + (s.querySelectorAll('.ppc-card').length - SHOW) + ') ';
       }
     }
+  }
+  ROOT.addEventListener('click', onClick);
+
+  // sélection de modèles mise en avant ailleurs sur la page : <div id="pp-feat" data-ids="p12,p01" data-kind="Borne de paiement"></div>
+  Array.prototype.forEach.call(document.querySelectorAll('.pp-feat, #pp-feat'), function (FEAT) {
+    var all = P.concat(SOFTPOS, DOUBLE, INFO), kind = FEAT.dataset.kind || '';
+    var sel = (FEAT.dataset.ids || '').split(',').map(function (id) { return all.filter(function (p) { return p.id === id.trim(); })[0]; }).filter(Boolean).map(function (p) { var q = {}; for (var k in p) q[k] = p[k]; q.catT = kind; if (FEAT.dataset.photos) q.n_img = Math.min(q.n_img || 0, +FEAT.dataset.photos); return q; });
+    FEAT.className = (FEAT.className + ' ppc ppc-feat').trim();
+    FEAT.innerHTML = '<div class="ppc-grid">' + sel.map(card).join('') + '</div>';
+    FEAT.addEventListener('click', onClick);
+    FEAT.addEventListener('error', imgFallback, true);
   });
+  // Gammes cliquables : un clic sur la carte ouvre, en dessous, la fiche du modèle (animation) ; Fermer / défilement la referment
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.sol[data-gm]'));
+    var cur = null, io = null, busy = false;
+    var CHEV = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>';
+    function place(c, p) {
+      var kids = Array.prototype.slice.call(c.parentNode.children).filter(function (k) { return k.classList.contains('sol'); });
+      var top = c.offsetTop, last = c;
+      kids.forEach(function (k) { if (Math.abs(k.offsetTop - top) < 8) last = k; });
+      last.parentNode.insertBefore(p, last.nextSibling);
+    }
+    function openGm(c) {
+      var p = document.getElementById(c.dataset.gm); if (!p) return;
+      if (cur && cur !== c) closeGm(cur, true);
+      var card = p.querySelector('.ppc-card');
+      if (card && !card.classList.contains('open')) { busy = true; card.querySelector('[data-act="detail"]').click(); busy = false; }
+      p.hidden = false; place(c, p); cur = c;
+      c.classList.add('gm-on'); c.setAttribute('aria-expanded', 'true'); p.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        p.classList.add('open');
+        setTimeout(function () { p.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+      }); });
+      setTimeout(function () {
+        if (cur !== c || !('IntersectionObserver' in window)) return;
+        io = new IntersectionObserver(function () {
+          if (cur !== c) return;
+          var r = p.getBoundingClientRect();
+          if (r.height > 40 && (r.bottom < 0 || r.top > window.innerHeight)) closeGm(c);
+        }, { threshold: [0, 1] });
+        io.observe(p);
+      }, 1500);
+    }
+    function closeGm(c, quick) {
+      var p = document.getElementById(c.dataset.gm); if (!p) return;
+      if (io) { io.disconnect(); io = null; }
+      p.classList.remove('open'); p.setAttribute('aria-hidden', 'true');
+      c.classList.remove('gm-on'); c.setAttribute('aria-expanded', 'false');
+      if (cur === c) cur = null;
+      setTimeout(function () { if (!p.classList.contains('open')) p.hidden = true; }, 650);
+    }
+    cards.forEach(function (c) {
+      c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-expanded', 'false');
+      var bd = c.querySelector('.bd'); if (bd) bd.insertAdjacentHTML('beforeend', '<span class="gm-hint">Voir le modèle ' + CHEV + '</span>');
+      c.addEventListener('click', function () { c.classList.contains('gm-on') ? closeGm(c) : openGm(c); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
+      var p = document.getElementById(c.dataset.gm);
+      if (p) p.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-act="close"], button[data-act="detail"]');
+        if (b && !busy) { e.stopPropagation(); closeGm(c); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      }, true);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) closeGm(cur); });
+  })();
 })();
