@@ -7,7 +7,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var CH = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
   var PHONE = '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2M9.5 8.5a3.5 3.5 0 0 1 5 0M8 6.5a5.8 5.8 0 0 1 8 0"/></svg>';
-  var MATS = {p01: 'AK-B001', p02: 'AK-B009', p03: 'AK-B002', p04: 'AK-B005', p05: 'AK-B012', p06: 'AK-B014', p07: 'AK-B015', p08: 'AK-B004', p09: 'AK-B011', p10: 'AK-B003', p11: 'AK-B007', p12: 'B2823', t01: 'AK-T011', t02: 'AK-T012', t03: 'AK-T013', t04: 'AK-T014', t05: 'AK-T015', t06: 'AK-T016', t07: 'AK-T017', t08: 'AK-T018', t09: 'AK-T019', t10: 'AK-T020', t11: 'AK-T004', t12: 'AK-T005', t13: 'AK-T001', t14: 'AK-T007', t15: 'AK-T003', t16: 'AK-T002', t17: 'AK-T021', t18: 'AK-T022', softpos: 'S5120'};
+  var MATS = {p01: 'AK-B001', p02: 'AK-B009', p03: 'AK-B002', p04: 'AK-B005', p05: 'AK-B012', p06: 'AK-B014', p07: 'AK-B015', p08: 'AK-B004', p09: 'AK-B011', p10: 'AK-B003', p11: 'AK-B007', p12: 'AK-B047', i02: 'AK-B048', i04: 'AK-B049', i03: 'AK-B050', t01: 'AK-T011', t02: 'AK-T012', t03: 'AK-T013', t04: 'AK-T014', t05: 'AK-T015', t06: 'AK-T016', t07: 'AK-T017', t08: 'AK-T018', t09: 'AK-T019', t10: 'AK-T020', t11: 'AK-T004', t12: 'AK-T005', t13: 'AK-T001', t14: 'AK-T007', t15: 'AK-T003', t16: 'AK-T002', t17: 'AK-T021', t18: 'AK-T022', softpos: 'S5120'};
   var mat = function (p) { return MATS[p.id] || String(p.id).toUpperCase(); };
   // PNG détouré (fond transparent) en priorité ; repli automatique sur le JPG d'origine si le PNG n'existe pas
   var imgUrl = function (id, n) { return 'img/' + id + '/' + n + '.png'; };
@@ -39,11 +39,11 @@
 
   // modèles d'information présentés sur la page bornes (photos sans matricule ; fiche technique à compléter)
   var INFO = [{
-    id: 'i02', nomat: 1, n: 'Borne d\'information tactile inclinée', s: 'Grand écran tactile incliné sur pied design.', tags: ['Écran tactile', 'Sur pied design'], n_img: 1, spec: []
+    id: 'i02', n: 'Borne d\'information tactile inclinée', s: 'Grand écran tactile incliné sur pied design.', tags: ['Écran tactile', 'Sur pied design'], n_img: 1, spec: []
   }, {
-    id: 'i04', nomat: 1, n: 'Borne multifonction personnalisable', s: 'Borne personnalisable : écran tactile 22" et écran publicitaire 42".', tags: ['Multi-touch', 'Cash en option', 'Personnalisable'], n_img: 1, spec: []
+    id: 'i04', n: 'Borne multifonction personnalisable', s: 'Borne personnalisable : écran tactile 22" et écran publicitaire 42".', tags: ['Multi-touch', 'Cash en option', 'Personnalisable'], n_img: 1, spec: []
   }, {
-    id: 'i03', nomat: 1, n: 'Borne d\'information design galbée', s: 'Écran tactile et haut-parleurs intégrés, bandeaux lumineux.', tags: ['Écran tactile', 'Haut-parleurs', 'Bandeaux lumineux'], n_img: 1, spec: []
+    id: 'i03', n: 'Borne d\'information design galbée', s: 'Écran tactile et haut-parleurs intégrés, bandeaux lumineux.', tags: ['Écran tactile', 'Haut-parleurs', 'Bandeaux lumineux'], n_img: 1, spec: []
   }];
   // même fiche technique que la borne B2776 (demande : nafs contenu)
   var REF = P.filter(function (p) { return p.id === 'p11'; })[0];
