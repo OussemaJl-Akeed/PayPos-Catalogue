@@ -1,0 +1,17 @@
+﻿BORNE : SNBC BATM-N2200
+MATRICULE : B2603
+Dossier : p08
+
+DESCRIPTION
+Machine de dépôt d'espèces. Trémie 500 billets, coffre acier 8 mm.
+
+Points clés : Dépôt billets | Faux billets | Coffre acier 8 mm
+
+CARACTÉRISTIQUES
+- Fonction : Dépôt d'espèces
+- Détection : Faux billets, comptage mixte, tri par dénomination
+- Capacité : Trémie 500 billets ; escrow 200 billets
+- Coffre : Acier 8 mm
+- Système : Windows / Linux / Android
+- Connectique : RS232, USB, Ethernet, WiFi, 3G/4G
+- Garantie : 2 ans

@@ -1,0 +1,20 @@
+﻿BORNE : TC-TOUCH-K12
+MATRICULE : B2718
+Dossier : p10
+
+DESCRIPTION
+Borne tactile 15.6" murale / desktop / sur pied. Écran tactile portrait, imprimante 80 mm.
+
+Points clés : 15.6" portrait | Windows 10/11 | Imprimante 80 mm
+
+CARACTÉRISTIQUES
+- Écran : 15.6" 1366x768 (1920x1080 en option) tactile capacitif, portrait
+- Système : Windows 10/11
+- Processeur : N5095
+- Mémoire : 4 Go RAM / 128 Go SSD
+- Imprimante : Thermique 80 mm (150 mm/s)
+- Scanner : 1D/2D QR ; lecteur de bande magnétique (MSR)
+- Connectique : 2x RS232, 5x USB, RJ45, VGA, RJ11
+- Montage : Mural, desktop ou sur pied
+- Normes : CE / RoHS / FCC / ISO
+- Garantie : À confirmer

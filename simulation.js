@@ -7,7 +7,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var CH = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
   var PHONE = '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2M9.5 8.5a3.5 3.5 0 0 1 5 0M8 6.5a5.8 5.8 0 0 1 8 0"/></svg>';
-  var MATS = {p12: 'B2823', p01: 'B2184', p02: 'B2207', p03: 'B2361', p04: 'B2395', p05: 'B2458', p06: 'B2512', p07: 'B2539', p08: 'B2603', p09: 'B2641', p10: 'B2718', p11: 'B2776', t01: 'T3104', t02: 'T3127', t03: 'T3189', t04: 'T3242', t05: 'T3306', t06: 'T3371', t07: 'T3418', t08: 'T3465', t09: 'T3529', t10: 'T3584', t11: 'T3647', t12: 'T3692', t13: 'T3758', t14: 'T3803', t15: 'T3861', t16: 'T3917', t17: 'T4032', t18: 'T4075', softpos: 'S5120'};
+  var MATS = {p01: 'AK-B001', p02: 'AK-B009', p03: 'AK-B002', p04: 'AK-B005', p05: 'AK-B012', p06: 'AK-B014', p07: 'AK-B015', p08: 'AK-B004', p09: 'AK-B011', p10: 'AK-B003', p11: 'AK-B007', p12: 'B2823', t01: 'AK-T011', t02: 'AK-T012', t03: 'AK-T013', t04: 'AK-T014', t05: 'AK-T015', t06: 'AK-T016', t07: 'AK-T017', t08: 'AK-T018', t09: 'AK-T019', t10: 'AK-T020', t11: 'AK-T004', t12: 'AK-T005', t13: 'AK-T001', t14: 'AK-T007', t15: 'AK-T003', t16: 'AK-T002', t17: 'AK-T021', t18: 'AK-T022', softpos: 'S5120'};
   var mat = function (p) { return MATS[p.id] || String(p.id).toUpperCase(); };
   // PNG détouré (fond transparent) en priorité ; repli automatique sur le JPG d'origine si le PNG n'existe pas
   var imgUrl = function (id, n) { return 'img/' + id + '/' + n + '.png'; };
@@ -150,7 +150,7 @@
   function detail(p, maxPhotos) {
     var n = maxPhotos ? Math.min(p.n_img || 0, maxPhotos) : (p.n_img || 0), big = n > 0 ? '<img src="' + imgUrl(p.id, 1) + '" alt="' + esc(p.n) + '">' : PHONE;
     var th = n > 1 ? '<div class="ppc-th">' + Array.from({ length: n }, function (_, i) { return '<button type="button" data-i="' + (i + 1) + '" class="' + (i ? '' : 'on') + '" aria-label="Photo ' + (i + 1) + '"><img src="' + imgUrl(p.id, i + 1) + '" alt=""></button>'; }).join('') + '</div>' : '';
-    var tags = '<div class="ppc-tags">' + (p.nomat ? '' : '<span class="mt">Matricule ' + esc(mat(p)) + '</span>') + (p.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>';
+    var tags = '<div class="ppc-tags">' + (p.nomat ? '' : '<span class="mt">Référence ' + esc(mat(p)) + '</span>') + (p.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>';
     var spec = (p.spec || []).length ? '<div class="ppc-spec"><h5>Caractéristiques</h5><dl style="margin:0">' + p.spec.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></div>' : '';
     return '<div class="ppc-gal"><div class="big">' + big + '</div>' + th + '</div><div>' + tags + spec + '<div class="ppc-info">' + CONTACT + '</div><div class="ppc-actions"><button class="ppc-btn ghost" type="button" data-act="close">Fermer</button></div></div>';
   }

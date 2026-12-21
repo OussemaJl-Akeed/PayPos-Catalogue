@@ -1,0 +1,23 @@
+﻿BORNE : DK-Z3725 EcoCash
+MATRICULE : B2458
+Dossier : p05
+
+DESCRIPTION
+Machine caisse self-service 15.6". Billets et pièces en entrée et en sortie.
+
+Points clés : 15.6" + 7" | Windows 10 | Billets + pièces | Rendu monnaie
+
+CARACTÉRISTIQUES
+- Écrans : Tactile 15.6" + écran 7"
+- Système : Windows 10
+- Pièces : En lot, entrée/sortie : 1-2-5-10-20-50-100-200
+- Billets : Unitaires, entrée/sortie : 5-10-20-50-100-200-500
+- Format : Modèle de bureau, caisson 3 mm
+- Logiciel : Préinstallé, détection de faux billets
+- Connectique : Ethernet
+- Options : Imprimante 80 mm USB, POS carte bancaire, scanner QR intégré ou indépendant, logiciel POS
+- Limite : Devise EUR (pas TND)
+- Garantie : 12 mois (composants, depuis expédition)
+- SAV : Support technique à distance + envoi de pièces de rechange ; pas de partenaire local en Tunisie
+
+ATTENTION : Cette machine est configurée en devise EUR, pas en TND.

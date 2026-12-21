@@ -1,0 +1,24 @@
+﻿BORNE : Cashlogy
+MATRICULE : B2512
+Dossier : p06
+
+DESCRIPTION
+Borne cash recycler 15.6" avec distributeur. Paiement cash avec rendu de pièces.
+
+Points clés : 15.6" | Windows | Rendu pièces | Combiné VoIP/SIP
+
+CARACTÉRISTIQUES
+- Format : Borne avec imprimante 15.6"
+- Système : Windows
+- PC : i5 6e génération, 8 Go + 128 Go
+- Scanner : QR XSD-7768S
+- Imprimante : EP-382C
+- Billets : Accepteur SCN (sans rendu de billets)
+- Pièces : Accepteur CR1 (avec rendu de pièces)
+- Combiné : VoIP / SIP
+- Autres : Support POS, caisson
+- Logiciel : Aucun logiciel inclus
+- Garantie : 1 an (réparation par courrier)
+- SAV : Pas de SAV en Tunisie : réparation par courrier
+
+ATTENTION : Pas de rendu de billets (rendu de pièces uniquement).

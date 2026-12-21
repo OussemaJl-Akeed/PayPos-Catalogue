@@ -1,0 +1,22 @@
+﻿BORNE : CRT401
+MATRICULE : B2184
+Dossier : p01
+
+DESCRIPTION
+Borne multifonction 27" / 32". Paiement, change et impression de tickets.
+
+Points clés : 27" / 32" | Windows 10 | Billets + pièces | Combiné VoIP
+
+CARACTÉRISTIQUES
+- Écrans : 27" ou 32" tactile
+- Système : Windows 10
+- Processeur : Intel i5 6e génération
+- Mémoire : 8 Go RAM + 128 Go
+- Imprimante : Imprimante de tickets
+- Scanner : Scanner QR
+- Billets : Recycleur de billets MEI SCR (TND)
+- Pièces : Accepteur de pièces Eagle V2 + hopper de pièces (rendu)
+- Combiné : Combiné téléphonique VoIP
+- Livraison : Matériel seul ; SDK + documentation API fournis après confirmation
+- Garantie : 12 mois depuis la livraison + 1 an de pièces de rechange gratuites
+- SAV : Support technique 24/7 en ligne ; pas de partenaire local en Tunisie

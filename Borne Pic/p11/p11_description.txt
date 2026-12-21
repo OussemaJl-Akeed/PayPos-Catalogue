@@ -1,0 +1,23 @@
+﻿BORNE : Borne extérieure 21.5"
+MATRICULE : B2776
+Dossier : p11
+
+DESCRIPTION
+Borne de paiement extérieure 21.5". Écran 1000 nits, combiné SIP, IP65.
+
+Points clés : 21.5" 1000 nits | IP65 | Windows 11 | Combiné SIP
+
+CARACTÉRISTIQUES
+- Écran : 21.5" 1920x1080 portrait, 1000 nits, tactile PCAP 10 points, verre trempé anti-reflet
+- Système : Windows 11
+- Processeur : Intel Core i3
+- Mémoire : 8 Go RAM, 64 Go
+- Imprimante : Thermique 80 mm
+- Scanner : QR 2D / code-barres
+- Connectique : Ethernet + Wi-Fi
+- Boîtier : Acier galvanisé extérieur, IP65
+- Combiné : Combiné téléphonique SIP filaire (i16S)
+- Garantie : Standard 1 an (pièces de remplacement gratuites) ; 2 ans négociable selon quantité
+- SAV : Assistance technique + dépannage à distance ; envoi de pièces sous garantie ; pas de partenaire local indiqué
+
+ATTENTION : Pas de module cash TND : billets, pièces et rendu impossibles sur ce modèle.

@@ -1,0 +1,22 @@
+﻿BORNE : PL-CD101YC01
+MATRICULE : B2361
+Dossier : p03
+
+DESCRIPTION
+Borne de paiement desktop 10.1". Cash recycler, rendu de pièces et imprimante.
+
+Points clés : 10.1" tactile | Windows 7/10/11 | Rendu pièces | Imprimante 58 mm
+
+CARACTÉRISTIQUES
+- Écran : 10.1" 1280x800 tactile capacitif, 250 cd/m² (500 en option)
+- Système : Windows 7/10/11 (ou Android 11 RK3568)
+- Processeur : x86 Intel
+- Mémoire : 8 Go RAM (4/16 Go) ; 128 Go (256/512 Go)
+- Imprimante : Thermique 58 mm, 75 mm/s, coupe automatique
+- Scanner : QR 1D/2D + NFC
+- Billets : Accepteur avec rendu : caisse 500 ou 1000 billets, recyclage 80 billets, détection faux billets UV/IR
+- Pièces : Monnayeur avec rendu : 11 coupures, ~1000 pièces, 12 pièces/s
+- Alimentation : 100–240 V
+- Usage : Intérieur, 0–50 °C ; test 72 h avant expédition
+- Garantie : 1 an
+- SAV : Support à distance + pièces de rechange gratuites pour défauts non causés par l'humain ; pas de partenaire local indiqué

@@ -1,0 +1,22 @@
+﻿BORNE : SL117
+MATRICULE : B2207
+Dossier : p02
+
+DESCRIPTION
+Borne self-service 21.5" sur mesure. Distribution de billets et pièces, anti-vandale.
+
+Points clés : 21.5" Full HD | Windows 10 | Billets + pièces | Anti-vandale
+
+CARACTÉRISTIQUES
+- Écran : Tactile capacitif 21.5" Full HD, verre trempé anti-vandale
+- Système : Windows 10 64 bits (version d'essai)
+- PC industriel : Intel i3, 8 Go + SSD 256 Go, 6 COM RS232, 7 USB, LAN
+- Distribution billets : 2 distributeurs ICT NDE-1000 (~800-1000 billets)
+- Accepteur billets : ITL NV9 (600 billets)
+- Pièces : Accepteur Crane NRI V2 Eagle + 2 ou 4 hoppers Moneycontrol MK4 (~1200 pièces chacun)
+- Imprimante : CUSTOM K80 — 80 mm, 150 mm/s
+- Scanner : Lecteur QR / 1D SuperLead 7130
+- Caisson : Acier 1.5 mm, couleur et logo sur mesure, amplificateur + 2 haut-parleurs + 2 ventilateurs, LED
+- Options : Combiné téléphonique en option
+- Garantie : 13 mois (composants)
+- SAV : Pièces de rechange à acheter séparément ; pas de SAV local en Tunisie

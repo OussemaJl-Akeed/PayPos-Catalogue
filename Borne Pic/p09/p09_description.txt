@@ -1,0 +1,20 @@
+﻿BORNE : DK-BD006
+MATRICULE : B2641
+Dossier : p09
+
+DESCRIPTION
+Machine de dépôt et retrait d'espèces. Dépôt en liasse, coffre d'environ 10 000 billets.
+
+Points clés : Dépôt en liasse | 800 billets/min | Coffre 10 000 billets
+
+CARACTÉRISTIQUES
+- Fonction : Dépôt de billets en liasse (max 500 billets)
+- Détection : Faux billets ; tri par coupure
+- Comptage : 800 billets/min
+- Coffre : ~10 000 billets avec sac antivol, serrure OTP
+- Accès : Carte, empreinte ou QR
+- Devises : Multi-devises
+- Logiciel : Inclus (SDK Windows)
+- Garantie : 12 mois (composants, depuis expédition)
+
+ATTENTION : Machine de dépôt : pas de rendu de monnaie, pas de pièces, pas de combiné.
