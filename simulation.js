@@ -7,8 +7,11 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var CH = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
   var PHONE = '<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2M9.5 8.5a3.5 3.5 0 0 1 5 0M8 6.5a5.8 5.8 0 0 1 8 0"/></svg>';
-  var MATS = {p01: 'AK-B001', p02: 'AK-B009', p03: 'AK-B002', p04: 'AK-B005', p05: 'AK-B012', p06: 'AK-B014', p07: 'AK-B015', p08: 'AK-B004', p09: 'AK-B011', p10: 'AK-B003', p11: 'AK-B007', p12: 'AK-B047', i02: 'AK-B048', i04: 'AK-B049', i03: 'AK-B050', t01: 'AK-T011', t02: 'AK-T012', t03: 'AK-T013', t04: 'AK-T014', t05: 'AK-T015', t06: 'AK-T016', t07: 'AK-T017', t08: 'AK-T018', t09: 'AK-T019', t10: 'AK-T020', t11: 'AK-T004', t12: 'AK-T005', t13: 'AK-T001', t14: 'AK-T007', t15: 'AK-T003', t16: 'AK-T002', t17: 'AK-T021', t18: 'AK-T022', softpos: 'S5120'};
+  var MATS = {p01: 'BAP001', p02: 'BAP002', p03: 'CM001', p04: 'BP001', p05: 'CM002', p06: 'BP002', p07: 'BP003', p08: 'DCR001', p09: 'COK001', p10: 'BIP001', p11: 'BP004', p12: 'BAP003', i02: 'BIP002', i04: 'BAP004', i03: 'BIP003', i05: 'BIP004', t01: 'AK-T011', t02: 'AK-T012', t03: 'AK-T013', t04: 'AK-T014', t05: 'AK-T015', t06: 'AK-T016', t07: 'AK-T017', t08: 'AK-T018', t09: 'AK-T019', t10: 'AK-T020', t11: 'AK-T004', t12: 'AK-T005', t13: 'AK-T001', t14: 'AK-T007', t15: 'AK-T003', t16: 'AK-T002', t17: 'AK-T021', t18: 'AK-T022', softpos: 'S5120'};
   var mat = function (p) { return MATS[p.id] || String(p.id).toUpperCase(); };
+  // catégorie affichée sous la photo, selon le préfixe du code
+  var FAMILLES = { BAP: 'Automatisation des processus', BP: 'Borne de paiement', DCR: 'Dépôt cash retail', COK: 'Cash out kiosk', CM: 'Caisse monnayeur', BIP: 'Borne d’information publicitaire' };
+  var famille = function (p) { return FAMILLES[mat(p).replace(/\d+$/, '')] || ''; };
   // PNG détouré (fond transparent) en priorité ; repli automatique sur le JPG d'origine si le PNG n'existe pas
   var imgUrl = function (id, n) { return 'img/' + id + '/' + n + '.png'; };
   var imgFallback = function (e) {
@@ -44,6 +47,8 @@
     id: 'i04', n: 'Borne multifonction personnalisable', s: 'Borne personnalisable : écran tactile 22" et écran publicitaire 42".', tags: ['Multi-touch', 'Cash en option', 'Personnalisable'], n_img: 1, spec: []
   }, {
     id: 'i03', n: 'Borne d\'information design galbée', s: 'Écran tactile et haut-parleurs intégrés, bandeaux lumineux.', tags: ['Écran tactile', 'Haut-parleurs', 'Bandeaux lumineux'], n_img: 1, spec: []
+  }, {
+    id: 'i05', n: 'Borne d\'information sur pied', s: 'Écran tactile vertical incliné sur pied, design épuré.', tags: ['Écran tactile', 'Sur pied design'], n_img: 1, spec: []
   }];
   // même fiche technique que la borne B2776 (demande : nafs contenu)
   var REF = P.filter(function (p) { return p.id === 'p11'; })[0];
@@ -69,6 +74,7 @@
     p11: 'Stations-service, parkings, gares et espaces extérieurs : paiement et information accessibles en continu',
     i02: 'Halls d’accueil, administrations, hôpitaux et centres commerciaux : information et orientation des visiteurs',
     i03: 'Halls d’accueil, administrations, banques et centres commerciaux : information, orientation et service aux visiteurs',
+    i05: 'Halls d’accueil, administrations, hôpitaux et centres commerciaux : information et orientation des visiteurs',
     softpos: 'Solution Soft POS : le smartphone Android devient un terminal de paiement sans contact. Commerçants, livreurs, artisans et agents sur le terrain'
   };
   var USE_C = {
@@ -88,10 +94,10 @@
   var GROUPS = [
     {
       id: 'bornes', t: 'Bornes', d: 'Bornes en libre-service pour encaisser, informer et déposer du cash.', cats: [
-        { id: 'multi', t: 'Borne multifonction', d: 'Paiement, rendu de monnaie billets et pièces, imprimante de tickets et combiné téléphonique.', items: P.filter(function (p) { return p.c === 'multi'; }).concat(DOUBLE) },
-        { id: 'info', t: 'Borne d\'information', d: 'Écran tactile pour l\'information, la commande et le paiement, en intérieur ou en extérieur.', items: P.filter(function (p) { return p.c === 'tactile'; }) },
-        { id: 'depot', t: 'Borne dépôt cash', d: 'Détection de faux billets, comptage et tri.', items: P.filter(function (p) { return p.c === 'depot'; }) },
-        { id: 'caisse', t: 'Borne automate de caisse', d: 'Accepteur de billets, monnayeur, rendu de monnaie et imprimante de tickets.', env: 'img/env/caisse.webp', items: P.filter(function (p) { return p.c === 'cash'; }) }
+        { id: 'multi', t: 'Automatisation des processus', d: 'Paiement, rendu de monnaie billets et pièces, imprimante de tickets et combiné téléphonique.', items: P.filter(function (p) { return p.c === 'multi'; }).concat(DOUBLE) },
+        { id: 'info', t: 'Borne d\'information publicitaire', d: 'Écran tactile pour l\'information, la commande et le paiement, en intérieur ou en extérieur.', items: P.filter(function (p) { return p.c === 'tactile'; }) },
+        { id: 'depot', t: 'Dépôt cash retail', d: 'Détection de faux billets, comptage et tri.', items: P.filter(function (p) { return p.c === 'depot'; }) },
+        { id: 'caisse', t: 'Caisse monnayeur', d: 'Accepteur de billets, monnayeur, rendu de monnaie et imprimante de tickets.', env: 'img/env/caisse.webp', items: P.filter(function (p) { return p.c === 'cash'; }) }
       ]
     },
     {
@@ -118,9 +124,9 @@
       {
         id: 'bornes', t: 'Bornes', d: 'Bornes en libre-service pour encaisser, informer et déposer du cash.', cats: [
           { id: 'paiement', t: 'Borne de paiement', d: 'Visioconférence avec un agent, borne sur pied standard et borne anti-vandale.', items: pick(['p12', 'p01', 'p02', 'p04']) },
-          { id: 'info', t: 'Borne d\'information', d: 'Écran tactile pour l\'information, la commande et le paiement : montage mural, desktop ou sur pied.', items: pick(['p10', 'p11']) },
-          { id: 'depot', t: 'Borne dépôt cash', d: 'Détection de faux billets, comptage et tri.', items: pick(['p08']) },
-          { id: 'depot-bulk', t: 'Borne dépôt cash en liasse', d: 'Dépôt de billets en liasse (bulk) avec coffre sécurisé.', items: pick(['p09']) }
+          { id: 'info', t: 'Borne d\'information publicitaire', d: 'Écran tactile pour l\'information, la commande et le paiement : montage mural, desktop ou sur pied.', items: pick(['p10', 'p11']) },
+          { id: 'depot', t: 'Dépôt cash retail', d: 'Détection de faux billets, comptage et tri.', items: pick(['p08']) },
+          { id: 'depot-bulk', t: 'Cash out kiosk', d: 'Dépôt de billets en liasse (bulk) avec coffre sécurisé.', items: pick(['p09']) }
         ]
       },
       {
@@ -137,7 +143,7 @@
     SHOW = 99; ROOT.classList.add('ppc-cur');
     GROUPS = GROUPS.map(function (g) {
       var all = [];
-      g.cats.forEach(function (c) { c.items.forEach(function (p) { var q = {}; for (var k in p) q[k] = p[k]; q.catId = c.id; q.catT = c.t; all.push(q); }); });
+      g.cats.forEach(function (c) { c.items.forEach(function (p) { var q = {}; for (var k in p) q[k] = p[k]; q.catId = c.id; q.catT = famille(p) || c.t; all.push(q); }); });
       return { id: g.id, t: g.t, d: g.d, filters: g.cats, cats: [{ id: g.id + '-all', t: g.t, d: g.d, items: all }] };
     });
   }
@@ -230,7 +236,7 @@
   // sélection de modèles mise en avant ailleurs sur la page : <div id="pp-feat" data-ids="p12,p01" data-kind="Borne de paiement"></div>
   Array.prototype.forEach.call(document.querySelectorAll('.pp-feat, #pp-feat'), function (FEAT) {
     var all = P.concat(SOFTPOS, DOUBLE, INFO), kind = FEAT.dataset.kind || '';
-    var sel = (FEAT.dataset.ids || '').split(',').map(function (id) { return all.filter(function (p) { return p.id === id.trim(); })[0]; }).filter(Boolean).map(function (p) { var q = {}; for (var k in p) q[k] = p[k]; q.catT = kind; if (FEAT.dataset.photos) q.n_img = Math.min(q.n_img || 0, +FEAT.dataset.photos); return q; });
+    var sel = (FEAT.dataset.ids || '').split(',').map(function (id) { return all.filter(function (p) { return p.id === id.trim(); })[0]; }).filter(Boolean).map(function (p) { var q = {}; for (var k in p) q[k] = p[k]; q.catT = famille(p) || kind; if (FEAT.dataset.photos) q.n_img = Math.min(q.n_img || 0, +FEAT.dataset.photos); return q; });
     FEAT.className = (FEAT.className + ' ppc ppc-feat').trim();
     FEAT.innerHTML = '<div class="ppc-grid">' + sel.map(card).join('') + '</div>';
     FEAT.addEventListener('click', onClick);
