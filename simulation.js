@@ -50,9 +50,14 @@
   }, {
     id: 'i05', n: 'Borne d\'information sur pied', s: 'Écran tactile vertical incliné sur pied, design épuré.', tags: ['Écran tactile', 'Sur pied design'], n_img: 1, spec: []
   }];
-  // même fiche technique que la borne B2776 (demande : nafs contenu)
-  var REF = P.filter(function (p) { return p.id === 'p11'; })[0];
-  if (REF) INFO.forEach(function (q) { q.spec = (REF.spec || []).slice(); });
+  // bornes d'information : affichage tactile uniquement (ni imprimante, ni scanner, ni combiné)
+  var AFFICHAGE = ['Fonction', 'Affichage tactile uniquement : information, orientation et publicité'];
+  var INFO_SPEC = {
+    i02: [['Écran', 'Grand écran tactile incliné'], ['Structure', 'Pied design, posée au sol'], AFFICHAGE],
+    i03: [['Écran', 'Écran tactile'], ['Audio', 'Haut-parleurs intégrés'], ['Design', 'Façade galbée avec bandeaux lumineux'], AFFICHAGE],
+    i05: [['Écran', 'Écran tactile vertical incliné'], ['Structure', 'Sur pied, design épuré'], AFFICHAGE]
+  };
+  INFO.forEach(function (q) { if (INFO_SPEC[q.id]) q.spec = INFO_SPEC[q.id].slice(); });
   // la borne i04 reprend la fiche technique de sa borne sœur B2823
   var REF2 = DOUBLE.filter(function (p) { return p.id === 'p12'; })[0];
   INFO.forEach(function (q) { if (q.id === 'i04' && REF2) q.spec = (REF2.spec || []).slice(); });
