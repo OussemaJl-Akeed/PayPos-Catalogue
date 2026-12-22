@@ -99,7 +99,7 @@
   var GROUPS = [
     {
       id: 'bornes', t: 'Bornes', d: 'Bornes en libre-service pour encaisser, informer et déposer du cash.', cats: [
-        { id: 'multi', t: 'Automatisation des processus', d: 'Paiement, rendu de monnaie billets et pièces, imprimante de tickets et combiné téléphonique.', items: P.filter(function (p) { return p.c === 'multi'; }).concat(DOUBLE) },
+        { id: 'multi', t: 'Automatisation des processus', d: 'Paiement, rendu de monnaie billets et pièces et imprimante de tickets.', items: P.filter(function (p) { return p.c === 'multi'; }).concat(DOUBLE) },
         { id: 'info', t: 'Borne d\'information publicitaire', d: 'Écran tactile pour l\'information, la commande et le paiement, en intérieur ou en extérieur.', items: P.filter(function (p) { return p.c === 'tactile'; }) },
         { id: 'depot', t: 'Dépôt cash retail', d: 'Détection de faux billets, comptage et tri.', items: P.filter(function (p) { return p.c === 'depot'; }) },
         { id: 'caisse', t: 'Caisse monnayeur', d: 'Accepteur de billets, monnayeur, rendu de monnaie et imprimante de tickets.', env: 'img/env/caisse.webp', items: P.filter(function (p) { return p.c === 'cash'; }) }
